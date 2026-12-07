@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ALTIMA 2024 Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b10;color:white;
+ font-family:Arial,sans-serif;overflow:hidden;
+ user-select:none;
+}
+.dashboard{
+ min-height:100dvh;
+ display:flex;flex-direction:column;
+ justify-content:space-between;
+ padding:20px;
+ background:radial-gradient(ellipse at center,#222c36 0%,#10151c 55%,#05070a 100%);
+}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;color:#b9c6d2;
+ font-size:13px;
+}
+.brand{font-size:21px;letter-spacing:4px;color:#eee}
+.main{
+ flex:1;display:flex;align-items:center;
+ justify-content:space-around;gap:15px;
+}
+.side{
+ width:110px;text-align:center;color:#c5d0d9;
+}
+.side .value{font-size:25px;color:white;margin:10px}
+.label{font-size:11px;letter-spacing:2px;color:#8d9aa7}
+.center{text-align:center;flex:1}
+.speed{
+ font-size:clamp(90px,18vw,160px);
+ font-weight:200;line-height:1;
+ letter-spacing:-7px;
+}
+.unit{font-size:15px;color:#9daab6;letter-spacing:4px}
+.rpm{
+ margin:25px auto 10px;
+ width:min(450px,90%);
+ height:9px;border-radius:10px;
+ background:#333b44;overflow:hidden;
+}
+.rpmfill{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#4bb8e8,#e4bd65,#ed4949);
+ transition:width .1s;
+}
+.rpmtext{font-size:12px;color:#aab5c0}
+.gear{
+ display:flex;justify-content:center;gap:15px;
+ margin-top:22px;
+}
+.gear button{
+ background:#202933;border:1px solid #52616e;
+ color:#b8c4ce;padding:12px 18px;
+ border-radius:8px;font-size:18px;
+}
+.gear button.active{
+ background:#b68d49;color:#080b10;
+ border-color:#e8c47d;
+}
+.bottom{
+ display:flex;flex-direction:column;gap:15px;
+}
+.controls{
+ display:flex;justify-content:center;
+ gap:12px;flex-wrap:wrap;
+}
+button{
+ cursor:pointer;touch-action:manipulation;
+}
+.control{
+ background:#202a34;color:white;
+ border:1px solid #53616e;
+ border-radius:10px;padding:13px 19px;
+ font-size:13px;
+}
+.start{background:#a77e3c;color:#080b10;border:0}
+.active-light{color:#63d6ff!important}
+.warning{color:#ffb33f!important}
+.red{color:#ff4545!important}
+.pedals{
+ display:flex;justify-content:center;
+ gap:20px;align-items:center;
+}
+.pedal{
+ width:125px;height:65px;
+ background:linear-gradient(#303c48,#111820);
+ border:1px solid #667481;
+ border-radius:12px;color:white;
+ font-size:15px;touch-action:none;
+}
+.pedal:active{background:#53616e}
+#throttle{border-bottom:4px solid #d2a64e}
+#brake{border-bottom:4px solid #c94b4b}
+.status{
+ display:flex;justify-content:space-between;
+ color:#8795a1;font-size:11px;
+ border-top:1px solid #303944;padding-top:12px;
+}
+@media(max-width:600px){
+ .dashboard{padding:15px 10px}
+ .main{gap:3px}
+ .side{width:70px}
+ .side .value{font-size:20px}
+ .speed{font-size:100px}
+ .gear{gap:7px}
+ .gear button{padding:10px 14px}
+ .pedal{width:115px}
+}
+</style>
+</head>
+
+<body>
+<div class="dashboard">
+
+<div class="top">
+ <span id="clock">00:00</span>
+ <span class="brand">NISSAN</span>
+ <span>ALTIMA 2024</span>
+</div>
+
+<div class="main">
+
+<div class="side">
+ <div class="label">FUEL</div>
+ <div class="value" id="fuel">75%</div>
+ <div class="label">⛽</div>
+ <br>
+ <div class="label">ENGINE TEMP</div>
+ <div class="value" id="temp">90°C</div>
+</div>
+
+<div class="center">
+ <div class="label">SPEED</div>
+ <div class="speed" id="speed">0</div>
+ <div class="unit">KM/H</div>
+
+ <div class="rpm">
+  <div class="rpmfill" id="rpmfill"></div>
+ </div>
+ <div class="rpmtext">ENGINE RPM <span id="rpm">0</span></div>
+
+ <div class="gear">
+  <button class="active" onclick="setGear('P')">P</button>
+  <button onclick="setGear('R')">R</button>
+  <button onclick="setGear('N')">N</button>
+  <button onclick="setGear('D')">D</button>
+ </div>
+ <div class="label" id="geartext" style="margin-top:12px">PARK</div>
+</div>
+
+<div class="side">
+ <div class="label">SEAT BELT</div>
+ <div class="value" id="belt">●</div>
+ <button class="control" onclick="toggleBelt()">BELT</button>
+ <br><br>
+ <div class="label">LIGHTS</div>
+ <div class="value" id="lights">OFF</div>
+</div>
+
+</div>
+
+<div class="bottom">
+
+<div class="controls">
+ <button class="control start" id="start" onclick="startEngine()">START ENGINE</button>
+ <button class="control" onclick="toggleSignal('left')">◀ SIGNAL</button>
+ <button class="control" onclick="toggleSignal('right')">SIGNAL ▶</button>
+ <button class="control" onclick="toggleLights()">LIGHTS</button>
+ <button class="control" onclick="toggleSound()">SOUND ON</button>
+</div>
+
+<div class="pedals">
+ <button class="pedal" id="brake">BRAKE</button>
+ <button class="pedal" id="throttle">ACCELERATOR</button>
+</div>
+
+<div class="status">
+ <span id="engineStatus">ENGINE OFF</span>
+ <span id="signalStatus">SIGNALS OFF</span>
+ <span id="warningStatus">NO WARNINGS</span>
+</div>
+
+</div>
+</div>
+
+<script>
+let speed=0,rpm=0,fuel=75;
+let running=false,gear='P';
+let throttle=0,braking=false;
+let belt=false,lights=false,sound=true;
+let signal='';
+let audio=null,osc=null,gain=null;
+let lastAlarm=0;
+
+const $=id=>document.getElementById(id);
+
+function audioStart(){
+ if(!sound)return;
+ if(!audio){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+  osc=audio.createOscillator();
+  gain=audio.createGain();
+  osc.type='sawtooth';
+  osc.frequency.value=45;
+  gain.gain.value=0;
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start();
+ }
+ if(audio.state==='suspended')audio.resume();
+}
+
+function engineSound(){
+ if(!audio||!running||!sound)return;
+ osc.frequency.setTargetAtTime(40+rpm*.045,audio.currentTime,.08);
+ gain.gain.setTargetAtTime(.018+throttle*.035,audio.currentTime,.1);
+}
+
+function beep(freq=700,duration=.12){
+ if(!sound)return;
+ audioStart();
+ if(!audio)return;
+ let o=audio.createOscillator();
+ let g=audio.createGain();
+ o.frequency.value=freq;
+ g.gain.value=.08;
+ o.connect(g);g.connect(audio.destination);
+ o.start();
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ o.stop(audio.currentTime+duration);
+}
+
+function startEngine(){
+ audioStart();
+ if(!running){
+  running=true;
+  $('start').textContent='STOP ENGINE';
+  $('engineStatus').textContent='ENGINE RUNNING';
+  rpm=850;
+  beep(500,.4);
+ }else{
+  running=false;
+  throttle=0;
+  rpm=0;
+  $('start').textContent='START ENGINE';
+  $('engineStatus').textContent='ENGINE OFF';
+  gain?.gain.setTargetAtTime(0,audio.currentTime,.1);
+ }
+}
+
+function setGear(g){
+ if(speed>3)return;
+ gear=g;
+ document.querySelectorAll('.gear button').forEach(b=>{
+  b.classList.toggle('active',b.textContent===g);
+ });
+ $('geartext').textContent={
+  P:'PARK',R:'REVERSE',N:'NEUTRAL',D:'DRIVE'
+ }[g];
+ beep(450);
+}
+
+function toggleBelt(){
+ belt=!belt;
+ $('belt').textContent=belt?'✓':'●';
+ $('belt').className='value '+(belt?'active-light':'red');
+ beep(600);
+}
+
+function toggleLights(){
+ lights=!lights;
+ $('lights').textContent=lights?'ON':'OFF';
+ $('lights').className='value '+(lights?'active-light':'');
+ beep(550);
+}
+
+function toggleSound(){
+ sound=!sound;
+ $('lights').title=sound?'Sound ON':'Sound OFF';
+ $('soundStatus')?.remove();
+ document.querySelector('[onclick="toggleSound()"]').textContent=
+ sound?'SOUND ON':'SOUND OFF';
+ if(!sound&&gain)gain.gain.setTargetAtTime(0,audio.currentTime,.1);
+ if(sound&&running)audioStart();
+}
+
+function toggleSignal(side){
+ signal=signal===side?'':side;
+ $('signalStatus').textContent=signal?signal.toUpperCase()+' SIGNAL':'SIGNALS OFF';
+ beep(800);
+}
+
+function bindPedal(id,callback){
+ let el=$(id);
+ el.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  el.setPointerCapture(e.pointerId);
+  callback(true);
+ });
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>{
+  el.addEventListener(ev,()=>callback(false));
+ });
+}
+
+bindPedal('throttle',v=>throttle=v?1:0);
+bindPedal('brake',v=>braking=v);
+
+function update(){
+ if(running){
+  if(gear==='D'||gear==='R'){
+   if(throttle&&!braking){
+    speed+= (gear==='R'?-1:1)*.09;
+    if(speed<0)speed=0;
+    if(speed>240)speed=240;
+   }else if(braking){
+    speed=Math.max(0,speed-.28);
+   }else{
+    speed=Math.max(0,speed-.015);
+   }
+  }else{
+   speed=Math.max(0,speed-.04);
+  }
+
+  let target=850+throttle*3500;
+  if(gear==='D'&&speed>5)target+=speed*13;
+  if(gear==='R')target=Math.min(target,2200);
+  rpm+=(target-rpm)*.08;
+ }else{
+  speed=Math.max(0,speed-.12);
+  rpm+=(0-rpm)*.1;
+ }
+
+ if(speed>=120&&Date.now()-lastAlarm>3000){
+  beep(1000,.3);
+  lastAlarm=Date.now();
+ }
+
+ $('speed').textContent=Math.round(speed);
+ $('rpm').textContent=Math.round(rpm);
+ $('rpmfill').style.width=Math.min(100,rpm/6000*100)+'%';
+ $('fuel').textContent=Math.round(fuel)+'%';
+ $('warningStatus').textContent=
+ speed>=120?'⚠ SPEED WARNING 120':(!belt&&running?'BELT WARNING':'NO WARNINGS');
+ $('warningStatus').className=speed>=120?'red':'';
+ $('belt').className='value '+(!belt&&running?'red':'active-light');
+
+ if(running&&throttle&&fuel>0){
+  fuel=Math.max(0,fuel-.0003);
+ }
+ if(fuel===0)running=false;
+
+ engineSound();
+ requestAnimationFrame(update);
+}
+
+setInterval(()=>{
+ $('clock').textContent=new Date().toLocaleTimeString('en-GB',{
+  hour:'2-digit',minute:'2-digit'
+ });
+},1000);
+
+setInterval(()=>{
+ if(signal){
+  beep(800,.08);
+  $('signalStatus').classList.toggle('active-light');
+ }
+ if(running&&!belt){
+  beep(1000,.08);
+ }
+},1000);
+
+update();
+</script>
+</body>
+</html>
