@@ -12,76 +12,61 @@
  -webkit-touch-callout:none;
 }
 html,body{
- margin:0;
- width:100%;
- height:100%;
- overflow:hidden;
- overscroll-behavior:none;
+ margin:0;width:100%;height:100%;
+ overflow:hidden;overscroll-behavior:none;
  touch-action:none;
 }
 body{
- background:#080a0d;
- color:white;
+ background:#080a0d;color:white;
  font-family:Arial,sans-serif;
 }
 button{
- -webkit-user-select:none;
- user-select:none;
- -webkit-touch-callout:none;
- touch-action:none;
+ -webkit-user-select:none;user-select:none;
+ -webkit-touch-callout:none;touch-action:none;
 }
 .dashboard{
- width:100%;
- height:100dvh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
+ width:100%;height:100dvh;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
  background:radial-gradient(ellipse,#252b30,#090b0e 75%);
  padding:12px;
 }
 .top{
- width:100%;
- max-width:1000px;
- display:flex;
- justify-content:space-between;
- color:#dce0e3;
- font-size:12px;
- padding:8px 15px;
+ width:100%;max-width:1000px;
+ display:flex;justify-content:space-between;
+ color:#dce0e3;font-size:12px;padding:8px 15px;
 }
 .logo{letter-spacing:5px;font-size:17px}
 .cluster{
  width:min(100%,1000px);
- display:grid;
- grid-template-columns:1fr 1fr 1.15fr;
- align-items:center;
- gap:5px;
- padding:10px;
+ display:grid;grid-template-columns:1fr 1fr 1.15fr;
+ align-items:center;gap:5px;padding:10px;
  background:linear-gradient(145deg,#171c21,#050608);
- border:3px solid #343a3f;
- border-radius:25px;
+ border:3px solid #343a3f;border-radius:25px;
+ box-shadow:0 0 35px #000,inset 0 0 25px #000;
+ transition:filter .5s,box-shadow .5s;
+}
+.cluster.off{
+ filter:brightness(.16);
  box-shadow:0 0 35px #000,inset 0 0 25px #000;
 }
-.dial{
- width:100%;
- aspect-ratio:1;
- position:relative;
+.cluster.on{
+ filter:brightness(1);
+ box-shadow:0 0 35px #000,0 0 18px #243e50,inset 0 0 25px #000;
 }
+.dial{width:100%;aspect-ratio:1;position:relative}
 svg{width:100%;height:100%;overflow:visible}
 .ring{fill:#090b0d;stroke:#b5b9bb;stroke-width:2}
 .inner{fill:none;stroke:#30383e;stroke-width:1}
 .tick{stroke:#ddd;stroke-width:1.5}
 .major{stroke:white;stroke-width:2.5}
 .number{
- fill:#f3f3f3;
- font-size:13px;
- text-anchor:middle;
- dominant-baseline:middle;
+ fill:#f3f3f3;font-size:13px;
+ text-anchor:middle;dominant-baseline:middle;
 }
 .small{fill:#c6c9ca;font-size:7px;text-anchor:middle}
 .needle{
- stroke:#e6e6e6;
- stroke-width:2.5;
+ stroke:#e6e6e6;stroke-width:2.5;
  stroke-linecap:round;
  filter:drop-shadow(0 0 3px white);
 }
@@ -89,82 +74,50 @@ svg{width:100%;height:100%;overflow:visible}
 .centerText{fill:#fff;font-size:8px;text-anchor:middle}
 .screen{
  background:linear-gradient(#101b25,#080e13);
- border:1px solid #68737b;
- min-height:185px;
- padding:10px 5px;
- text-align:center;
- display:flex;
- flex-direction:column;
+ border:1px solid #68737b;min-height:185px;
+ padding:10px 5px;text-align:center;
+ display:flex;flex-direction:column;
  justify-content:space-between;
  box-shadow:inset 0 0 18px #000;
 }
-.info{
- display:flex;
- justify-content:space-between;
- font-size:10px;
- color:#e2e2e2;
-}
+.info{display:flex;justify-content:space-between;font-size:10px;color:#e2e2e2}
 .compass{font-size:12px;color:#bfcbd3;letter-spacing:4px}
 .bigSpeed{font-size:34px;font-weight:300}
 .unit{font-size:10px;color:#c1c9d0}
-.range{
- display:flex;
- justify-content:space-around;
- font-size:10px;
- color:#dce0e3;
-}
-.gearDisplay{
- border:1px solid #b9c1c6;
- padding:2px 8px;
- font-size:18px;
-}
+.range{display:flex;justify-content:space-around;font-size:10px;color:#dce0e3}
+.gearDisplay{border:1px solid #b9c1c6;padding:2px 8px;font-size:18px}
 .bar{width:90%;height:3px;background:#37414a;margin:auto}
 .lights{
- display:flex;
- justify-content:space-around;
- width:100%;
- max-width:600px;
- padding:12px 0;
- color:#aeb8bf;
- font-size:17px;
+ display:flex;justify-content:space-around;
+ width:100%;max-width:600px;padding:12px 0;
+ color:#aeb8bf;font-size:17px;
 }
 .lit{color:#42d8ff;text-shadow:0 0 10px #42d8ff}
-.red{color:#ff4545}
-.yellow{color:#ffc34c}
+.red{color:#ff4545;text-shadow:0 0 10px #ff4545}
+.yellow{color:#ffc34c;text-shadow:0 0 10px #ffc34c}
+.green{color:#5cff86;text-shadow:0 0 10px #5cff86}
+.blink{opacity:.15}
 .controls{
- width:100%;
- max-width:700px;
- display:flex;
- justify-content:center;
- gap:8px;
- flex-wrap:wrap;
- padding:8px;
+ width:100%;max-width:700px;
+ display:flex;justify-content:center;
+ gap:8px;flex-wrap:wrap;padding:8px;
 }
 button{
- background:#20272e;
- color:#fff;
+ background:#20272e;color:#fff;
  border:1px solid #65717a;
- border-radius:7px;
- padding:11px 14px;
- font-size:12px;
+ border-radius:7px;padding:11px 14px;font-size:12px;
 }
 button:active{background:#59636b}
 .start{background:#92713e;border:0;color:white}
 .active{background:#94743e!important}
 .pedals{
- display:flex;
- justify-content:center;
- gap:18px;
- width:100%;
- max-width:450px;
- margin-top:5px;
+ display:flex;justify-content:center;gap:18px;
+ width:100%;max-width:450px;margin-top:5px;
 }
 .pedal{
- flex:1;
- height:48px;
+ flex:1;height:48px;
  background:linear-gradient(#343d45,#11161b);
- border:1px solid #77818a;
- border-radius:8px;
+ border:1px solid #77818a;border-radius:8px;
  touch-action:none;
 }
 .pedal small{display:block;color:#bfc8ce}
@@ -191,7 +144,7 @@ button:active{background:#59636b}
  <span class="logo">NISSAN</span>
  <span>33°C</span>
 </div>
-<div class="cluster">
+<div class="cluster off" id="cluster">
 <div class="dial">
 <svg viewBox="0 0 220 220">
 <circle class="ring" cx="110" cy="110" r="104"/>
@@ -273,46 +226,38 @@ button:active{background:#59636b}
 <div class="status" id="status">ENGINE OFF · P</div>
 </div>
 <script>
-// تعطيل النسخ والتحديد والقائمة
-['copy','cut','contextmenu','selectstart','dragstart'].forEach(eventName=>{
- document.addEventListener(eventName,e=>e.preventDefault());
+['copy','cut','contextmenu','selectstart','dragstart'].forEach(name=>{
+ document.addEventListener(name,e=>e.preventDefault());
 });
-// تعطيل الزوم بالإصبعين والدبل تاب
-['gesturestart','gesturechange','gestureend'].forEach(eventName=>{
- document.addEventListener(eventName,e=>e.preventDefault(),{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(name=>{
+ document.addEventListener(name,e=>e.preventDefault(),{passive:false});
 });
 document.addEventListener('touchmove',e=>{
  if(e.touches.length>1)e.preventDefault();
 },{passive:false});
 let lastTouch=0;
 document.addEventListener('touchend',e=>{
- const now=Date.now();
+ let now=Date.now();
  if(now-lastTouch<300)e.preventDefault();
  lastTouch=now;
 },{passive:false});
 document.addEventListener('wheel',e=>{
  if(e.ctrlKey)e.preventDefault();
 },{passive:false});
-document.addEventListener('keydown',e=>{
- if((e.ctrlKey||e.metaKey)&&['+','=','-','0','c','x','v'].includes(e.key.toLowerCase())){
-  e.preventDefault();
- }
-});
 let speed=0,rpm=0,gear='P';
 let running=false,throttle=0,braking=false;
 let belt=false,muted=false,signalSide='';
 let fuel=75,trip=0;
 let audio,osc,gain;
-let alarmTime=0;
+let alarmTime=0,signalBlink=false;
 function polar(angle,r){
  let a=(angle-90)*Math.PI/180;
  return [110+Math.cos(a)*r,110+Math.sin(a)*r];
 }
-function makeDial(tickId,numId,max){
+function makeDial(tickId,numId,max,labelMultiplier=1){
  let ticks=document.getElementById(tickId);
  let nums=document.getElementById(numId);
  for(let i=0;i<=max*2;i++){
-  let value=i/2;
   let angle=-135+(i/(max*2))*270;
   let p1=polar(angle,91);
   let p2=polar(angle,i%2===0?78:84);
@@ -329,13 +274,13 @@ function makeDial(tickId,numId,max){
    t.setAttribute('x',p[0]);
    t.setAttribute('y',p[1]);
    t.setAttribute('class','number');
-   t.textContent=value;
+   t.textContent=(i/2)*labelMultiplier;
    nums.appendChild(t);
   }
  }
 }
 makeDial('rpmTicks','rpmNumbers',8);
-makeDial('speedTicks','speedNumbers',14);
+makeDial('speedTicks','speedNumbers',14,20);
 function needle(id,value,max){
  let angle=-135+(Math.max(0,Math.min(value,max))/max)*270;
  let p=polar(angle,83);
@@ -373,16 +318,30 @@ function beep(freq=700,duration=.12){
  o.stop(audio.currentTime+duration);
 }
 function startEngine(){
- audioStart();
- running=!running;
- if(running){
+ if(!running){
+  audioStart();
+  running=true;
   rpm=850;
+  document.getElementById('cluster').classList.remove('off');
+  document.getElementById('cluster').classList.add('on');
   document.getElementById('startBtn').textContent='STOP ENGINE';
+  document.getElementById('engineLight').classList.remove('yellow');
+  document.getElementById('engineLight').classList.add('lit');
   beep(500,.4);
  }else{
+  if(speed>1){
+   document.getElementById('warning').textContent='STOP FIRST';
+   beep(300,.2);
+   return;
+  }
+  running=false;
   throttle=0;
   rpm=0;
+  document.getElementById('cluster').classList.remove('on');
+  document.getElementById('cluster').classList.add('off');
   document.getElementById('startBtn').textContent='START ENGINE';
+  document.getElementById('engineLight').classList.remove('lit');
+  document.getElementById('engineLight').classList.add('yellow');
   beep(300,.3);
  }
 }
@@ -395,7 +354,7 @@ function setGear(g){
 function toggleBelt(){
  belt=!belt;
  document.getElementById('beltIcon').textContent=belt?'✓':'◉';
- document.getElementById('beltLight').className=belt?'lit':'red';
+ document.getElementById('beltLight').className=belt?'green':'red';
  beep(650);
 }
 function signal(s){
@@ -405,13 +364,14 @@ function signal(s){
 function toggleSound(){
  muted=!muted;
  document.getElementById('soundBtn').textContent=muted?'SOUND OFF':'SOUND ON';
- if(gain)gain.gain.setTargetAtTime(0,audio.currentTime,.1);
+ if(gain&&audio)gain.gain.setTargetAtTime(0,audio.currentTime,.1);
  if(!muted&&running)audioStart();
 }
 function bindPedal(id,fn){
  let el=document.getElementById(id);
  el.addEventListener('pointerdown',e=>{
   e.preventDefault();
+  if(!running)return;
   el.setPointerCapture(e.pointerId);
   fn(true);
  });
@@ -439,15 +399,14 @@ function update(){
   rpm+=(target-rpm)*.06;
  }else{
   speed=Math.max(0,speed-.12);
-  rpm+=(0-rpm)*.1;
+  rpm=0;
  }
- needle('speedNeedle',speed,140);
+ needle('speedNeedle',speed,280);
  needle('rpmNeedle',rpm/1000,8);
  document.getElementById('digitalSpeed').textContent=Math.round(speed);
  document.getElementById('trip').textContent=trip.toFixed(1);
  document.getElementById('fuelInfo').textContent='⛽ '+Math.round(fuel)+'%';
- document.getElementById('status').textContent=
- (running?'ENGINE RUNNING':'ENGINE OFF')+' · '+gear;
+ document.getElementById('status').textContent=(running?'ENGINE RUNNING':'ENGINE OFF')+' · '+gear;
  if(speed>0&&running)trip+=speed/3600000;
  if(running&&throttle&&fuel>0)fuel-=.00015;
  if(speed>=120&&Date.now()-alarmTime>3000){
@@ -459,7 +418,7 @@ function update(){
  }else{
   document.getElementById('warning').textContent='READY';
  }
- if(!muted&&audio&&running){
+ if(running&&!muted&&audio){
   osc.frequency.setTargetAtTime(40+rpm*.045,audio.currentTime,.08);
   gain.gain.setTargetAtTime(.015+throttle*.025,audio.currentTime,.1);
  }else if(gain&&audio){
@@ -472,15 +431,23 @@ setInterval(()=>{
  let t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
  document.getElementById('clock').textContent=t;
  document.getElementById('time').textContent=t;
+ signalBlink=!signalBlink;
  if(signalSide){
-  document.getElementById(signalSide==='left'?'leftLight':'rightLight').classList.toggle('lit');
-  beep(800,.08);
+  let light=document.getElementById(signalSide==='left'?'leftLight':'rightLight');
+  light.classList.toggle('lit',signalBlink);
+  if(signalBlink)beep(800,.08);
  }else{
   document.getElementById('leftLight').classList.remove('lit');
   document.getElementById('rightLight').classList.remove('lit');
  }
- if(running&&!belt)beep(1000,.06);
-},1000);
+ let beltLight=document.getElementById('beltLight');
+ if(running&&!belt){
+  beltLight.classList.toggle('blink');
+  if(!muted&&signalBlink)beep(1000,.06);
+ }else{
+  beltLight.classList.remove('blink');
+ }
+},500);
 update();
 </script>
 </body>
