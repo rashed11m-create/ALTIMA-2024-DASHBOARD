@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ALTIMA 2024</title>
+<title>NISSAN ALTIMA 2024</title>
 <style>
 *{
  box-sizing:border-box;
@@ -21,119 +21,325 @@ body{
  font-family:Arial,sans-serif;
 }
 button{
- -webkit-user-select:none;user-select:none;
- -webkit-touch-callout:none;touch-action:none;
+ -webkit-user-select:none;
+ user-select:none;
+ -webkit-touch-callout:none;
+ touch-action:none;
 }
 .dashboard{
  width:100%;height:100dvh;
  display:flex;flex-direction:column;
  justify-content:center;align-items:center;
- background:radial-gradient(ellipse,#252b30,#090b0e 75%);
+ background:
+ radial-gradient(ellipse at center,#293139 0%,#11171c 48%,#050608 100%);
  padding:12px;
 }
 .top{
- width:100%;max-width:1000px;
+ width:100%;max-width:1050px;
  display:flex;justify-content:space-between;
- color:#dce0e3;font-size:12px;padding:8px 15px;
+ align-items:center;
+ color:#dce0e3;font-size:12px;
+ padding:8px 15px;
 }
-.logo{letter-spacing:5px;font-size:17px}
+.logo{
+ letter-spacing:5px;
+ font-size:18px;
+ font-weight:bold;
+ color:#e7e9eb;
+}
 .cluster{
- width:min(100%,1000px);
- display:grid;grid-template-columns:1fr 1fr 1.15fr;
- align-items:center;gap:5px;padding:10px;
- background:linear-gradient(145deg,#171c21,#050608);
- border:3px solid #343a3f;border-radius:25px;
+ width:min(100%,1050px);
+ display:grid;
+ grid-template-columns:1fr 1.12fr 1fr;
+ align-items:center;
+ gap:8px;
+ padding:13px;
+ background:linear-gradient(145deg,#20272d,#07090b 65%);
+ border:3px solid #41494f;
+ border-radius:25px;
  box-shadow:0 0 35px #000,inset 0 0 25px #000;
  transition:filter .5s,box-shadow .5s;
 }
 .cluster.off{
- filter:brightness(.16);
+ filter:brightness(.12);
  box-shadow:0 0 35px #000,inset 0 0 25px #000;
 }
 .cluster.on{
  filter:brightness(1);
- box-shadow:0 0 35px #000,0 0 18px #243e50,inset 0 0 25px #000;
+ box-shadow:0 0 35px #000,0 0 20px #263e50,inset 0 0 25px #000;
 }
-.dial{width:100%;aspect-ratio:1;position:relative}
-svg{width:100%;height:100%;overflow:visible}
-.ring{fill:#090b0d;stroke:#b5b9bb;stroke-width:2}
-.inner{fill:none;stroke:#30383e;stroke-width:1}
-.tick{stroke:#ddd;stroke-width:1.5}
-.major{stroke:white;stroke-width:2.5}
+.dial{
+ width:100%;
+ aspect-ratio:1;
+ position:relative;
+}
+svg{
+ width:100%;height:100%;
+ overflow:visible;
+}
+.ring{
+ fill:url(#dialBackground);
+ stroke:#b9c0c5;
+ stroke-width:2.5;
+}
+.inner{
+ fill:none;
+ stroke:#39434a;
+ stroke-width:1;
+}
+.outerRing{
+ fill:none;
+ stroke:#65717a;
+ stroke-width:1;
+ opacity:.6;
+}
+.tick{
+ stroke:#aeb6bc;
+ stroke-width:1.3;
+}
+.major{
+ stroke:#f5f5f5;
+ stroke-width:2.4;
+}
+.redTick{
+ stroke:#ed5555;
+ stroke-width:2.5;
+}
 .number{
- fill:#f3f3f3;font-size:13px;
- text-anchor:middle;dominant-baseline:middle;
+ fill:#f4f5f6;
+ font-size:13px;
+ font-weight:500;
+ text-anchor:middle;
+ dominant-baseline:middle;
 }
-.small{fill:#c6c9ca;font-size:7px;text-anchor:middle}
+.small{
+ fill:#c6cdd2;
+ font-size:7px;
+ text-anchor:middle;
+}
 .needle{
- stroke:#e6e6e6;stroke-width:2.5;
+ stroke:#f1f2f3;
+ stroke-width:2.6;
  stroke-linecap:round;
  filter:drop-shadow(0 0 3px white);
+ transition:x2 .12s linear,y2 .12s linear;
 }
-.hub{fill:#aaa;stroke:#eee;stroke-width:1}
-.centerText{fill:#fff;font-size:8px;text-anchor:middle}
+.hubOuter{
+ fill:#303940;
+ stroke:#c7cdd1;
+ stroke-width:1.5;
+}
+.hub{
+ fill:#d6dadd;
+ stroke:#fff;
+ stroke-width:1;
+}
+.centerText{
+ fill:#dce2e6;
+ font-size:8px;
+ text-anchor:middle;
+ letter-spacing:1px;
+}
+.dialLabel{
+ fill:#aebbc3;
+ font-size:7px;
+ text-anchor:middle;
+ letter-spacing:1px;
+}
 .screen{
- background:linear-gradient(#101b25,#080e13);
- border:1px solid #68737b;min-height:185px;
- padding:10px 5px;text-align:center;
- display:flex;flex-direction:column;
+ background:linear-gradient(180deg,#17232c,#091017 60%,#070c11);
+ border:1px solid #78858d;
+ border-radius:5px;
+ min-height:220px;
+ padding:10px 8px;
+ text-align:center;
+ display:flex;
+ flex-direction:column;
  justify-content:space-between;
- box-shadow:inset 0 0 18px #000;
+ box-shadow:
+ inset 0 0 20px #000,
+ 0 0 8px #243744;
+ position:relative;
+ overflow:hidden;
 }
-.info{display:flex;justify-content:space-between;font-size:10px;color:#e2e2e2}
-.compass{font-size:12px;color:#bfcbd3;letter-spacing:4px}
-.bigSpeed{font-size:34px;font-weight:300}
-.unit{font-size:10px;color:#c1c9d0}
-.range{display:flex;justify-content:space-around;font-size:10px;color:#dce0e3}
-.gearDisplay{border:1px solid #b9c1c6;padding:2px 8px;font-size:18px}
-.bar{width:90%;height:3px;background:#37414a;margin:auto}
+.screen:before{
+ content:"";
+ position:absolute;
+ inset:3px;
+ border:1px solid #283944;
+ pointer-events:none;
+}
+.info{
+ display:flex;
+ justify-content:space-between;
+ font-size:10px;
+ color:#dce5eb;
+ position:relative;
+}
+.compass{
+ font-size:11px;
+ color:#aebdc8;
+ letter-spacing:3px;
+}
+.bigSpeed{
+ font-size:43px;
+ font-weight:300;
+ line-height:1.05;
+ color:#f4f7f9;
+ text-shadow:0 0 8px #9bb9ca;
+}
+.unit{
+ font-size:10px;
+ color:#aebbc4;
+ letter-spacing:1px;
+}
+.range{
+ display:flex;
+ justify-content:space-around;
+ font-size:9px;
+ color:#dce0e3;
+ line-height:1.6;
+}
+.gearDisplay{
+ border:1px solid #9daab2;
+ padding:2px 10px;
+ font-size:18px;
+ min-width:34px;
+ color:#fff;
+}
+.bar{
+ width:90%;
+ height:2px;
+ background:#46545e;
+ margin:3px auto;
+}
+.screenTitle{
+ color:#91a2ad;
+ font-size:8px;
+ letter-spacing:2px;
+}
+.fuelBar{
+ width:100%;
+ height:4px;
+ background:#28343d;
+ margin-top:3px;
+ border-radius:5px;
+ overflow:hidden;
+}
+.fuelFill{
+ height:100%;
+ width:75%;
+ background:#d5dce0;
+ transition:width .3s;
+}
 .lights{
- display:flex;justify-content:space-around;
- width:100%;max-width:600px;padding:12px 0;
- color:#aeb8bf;font-size:17px;
+ display:flex;
+ justify-content:space-around;
+ width:100%;
+ max-width:650px;
+ padding:12px 0;
+ color:#aeb8bf;
+ font-size:17px;
 }
-.lit{color:#42d8ff;text-shadow:0 0 10px #42d8ff}
-.red{color:#ff4545;text-shadow:0 0 10px #ff4545}
-.yellow{color:#ffc34c;text-shadow:0 0 10px #ffc34c}
-.green{color:#5cff86;text-shadow:0 0 10px #5cff86}
+.lit{
+ color:#42d8ff;
+ text-shadow:0 0 10px #42d8ff;
+}
+.red{
+ color:#ff4545;
+ text-shadow:0 0 10px #ff4545;
+}
+.yellow{
+ color:#ffc34c;
+ text-shadow:0 0 10px #ffc34c;
+}
+.green{
+ color:#5cff86;
+ text-shadow:0 0 10px #5cff86;
+}
 .blink{opacity:.15}
 .controls{
- width:100%;max-width:700px;
- display:flex;justify-content:center;
- gap:8px;flex-wrap:wrap;padding:8px;
+ width:100%;
+ max-width:750px;
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ padding:8px;
 }
 button{
- background:#20272e;color:#fff;
+ background:#20272e;
+ color:#fff;
  border:1px solid #65717a;
- border-radius:7px;padding:11px 14px;font-size:12px;
+ border-radius:7px;
+ padding:11px 14px;
+ font-size:12px;
 }
 button:active{background:#59636b}
-.start{background:#92713e;border:0;color:white}
+.start{
+ background:#92713e;
+ border:0;
+ color:white;
+}
 .active{background:#94743e!important}
 .pedals{
- display:flex;justify-content:center;gap:18px;
- width:100%;max-width:450px;margin-top:5px;
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ width:100%;
+ max-width:450px;
+ margin-top:5px;
 }
 .pedal{
- flex:1;height:48px;
+ flex:1;
+ height:48px;
  background:linear-gradient(#343d45,#11161b);
- border:1px solid #77818a;border-radius:8px;
+ border:1px solid #77818a;
+ border-radius:8px;
  touch-action:none;
 }
-.pedal small{display:block;color:#bfc8ce}
-.status{color:#8c989f;font-size:10px;padding:8px}
+.pedal small{
+ display:block;
+ color:#bfc8ce;
+}
+.status{
+ color:#8c989f;
+ font-size:10px;
+ padding:8px;
+}
 @media(max-width:600px){
- .cluster{gap:1px;padding:5px;border-radius:14px}
- .screen{min-height:130px;padding:5px 2px}
- .bigSpeed{font-size:25px}
- .compass{font-size:9px;letter-spacing:2px}
- .info{font-size:8px}
- .number{font-size:12px}
+ .cluster{
+  gap:2px;
+  padding:5px;
+  border-radius:14px;
+ }
+ .screen{
+  min-height:145px;
+  padding:6px 3px;
+ }
+ .bigSpeed{font-size:27px}
+ .compass{font-size:8px;letter-spacing:1px}
+ .info{font-size:7px}
+ .number{font-size:11px}
  .small{font-size:6px}
- .gearDisplay{font-size:14px}
+ .gearDisplay{font-size:14px;padding:1px 6px}
  .top{font-size:10px}
+ .logo{font-size:14px}
  button{padding:10px 11px;font-size:10px}
  .lights{padding:8px}
+ .screenTitle{font-size:6px}
+ .range{font-size:7px}
+}
+@media(max-height:650px){
+ .dashboard{padding:4px}
+ .top{padding:3px 10px}
+ .cluster{padding:5px}
+ .screen{min-height:115px}
+ .lights{padding:4px}
+ .controls{padding:3px;gap:5px}
+ button{padding:8px 10px}
+ .pedal{height:38px}
+ .status{padding:3px}
 }
 </style>
 </head>
@@ -145,40 +351,55 @@ button:active{background:#59636b}
  <span>33°C</span>
 </div>
 <div class="cluster off" id="cluster">
+<!-- RPM GAUGE -->
 <div class="dial">
 <svg viewBox="0 0 220 220">
+<defs>
+ <linearGradient id="dialBackground" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#171d22"/>
+  <stop offset="100%" stop-color="#050709"/>
+ </linearGradient>
+</defs>
 <circle class="ring" cx="110" cy="110" r="104"/>
+<circle class="outerRing" cx="110" cy="110" r="98"/>
 <circle class="inner" cx="110" cy="110" r="92"/>
 <g id="rpmTicks"></g>
 <g id="rpmNumbers"></g>
-<text x="110" y="55" class="centerText">RPM x1000</text>
-<line id="rpmNeedle" class="needle" x1="110" y1="110" x2="110" y2="28"/>
-<circle class="hub" cx="110" cy="110" r="7"/>
-<text x="110" y="133" class="centerText">RPM</text>
+<text x="110" y="49" class="centerText">x1000 r/min</text>
+<line id="rpmNeedle" class="needle"
+ x1="110" y1="110" x2="110" y2="28"/>
+<circle class="hubOuter" cx="110" cy="110" r="9"/>
+<circle class="hub" cx="110" cy="110" r="4"/>
+<text x="110" y="135" class="centerText">RPM</text>
 <text x="45" y="179" class="small">C</text>
 <text x="175" y="179" class="small">H</text>
-<text x="110" y="194" class="small">ENGINE</text>
+<text x="110" y="194" class="dialLabel">ENGINE</text>
 </svg>
 </div>
+<!-- CENTRAL INFORMATION DISPLAY -->
 <div class="screen">
 <div class="info">
  <span id="time">8:04 AM</span>
  <span>33°C</span>
 </div>
-<div class="compass">NE　E　SE　S</div>
+<div class="compass">N　 NE　 E</div>
 <div>
+ <div class="screenTitle">VEHICLE SPEED</div>
  <div class="bigSpeed" id="digitalSpeed">0</div>
  <div class="unit">km/h</div>
 </div>
 <div class="bar"></div>
 <div class="range">
- <span>TRIP A<br><b id="trip">0.0</b></span>
- <span>ODO<br><b>6757</b></span>
+ <span>TRIP A<br><b id="trip">0.0</b> km</span>
+ <span>ODO<br><b>6757</b> km</span>
 </div>
 <div class="range">
- <span id="fuelInfo">⛽ 75%</span>
+ <span>FUEL<br><b id="fuelInfo">75%</b></span>
  <span class="gearDisplay" id="gearDisplay">P</span>
- <span>RANGE<br>274 km</span>
+ <span>RANGE<br><b id="rangeInfo">274</b> km</span>
+</div>
+<div class="fuelBar">
+ <div class="fuelFill" id="fuelFill"></div>
 </div>
 <div class="info">
  <span id="beltIcon">◉</span>
@@ -186,18 +407,23 @@ button:active{background:#59636b}
  <span id="signalIcon">↗</span>
 </div>
 </div>
+<!-- SPEED GAUGE -->
 <div class="dial">
 <svg viewBox="0 0 220 220">
 <circle class="ring" cx="110" cy="110" r="104"/>
+<circle class="outerRing" cx="110" cy="110" r="98"/>
 <circle class="inner" cx="110" cy="110" r="92"/>
 <g id="speedTicks"></g>
 <g id="speedNumbers"></g>
-<text x="110" y="53" class="centerText">km/h</text>
-<line id="speedNeedle" class="needle" x1="110" y1="110" x2="110" y2="28"/>
-<circle class="hub" cx="110" cy="110" r="7"/>
-<text x="110" y="133" class="centerText">SPEED</text>
+<text x="110" y="49" class="centerText">km/h</text>
+<line id="speedNeedle" class="needle"
+ x1="110" y1="110" x2="110" y2="28"/>
+<circle class="hubOuter" cx="110" cy="110" r="9"/>
+<circle class="hub" cx="110" cy="110" r="4"/>
+<text x="110" y="135" class="centerText">SPEED</text>
 <text x="45" y="179" class="small">FUEL</text>
 <text x="175" y="179" class="small">TEMP</text>
+<text x="110" y="194" class="dialLabel">km/h</text>
 </svg>
 </div>
 </div>
@@ -220,8 +446,12 @@ button:active{background:#59636b}
  <button onclick="toggleSound()" id="soundBtn">SOUND ON</button>
 </div>
 <div class="pedals">
- <button class="pedal" id="brake">BRAKE<small>اضغط باستمرار</small></button>
- <button class="pedal" id="accelerator">ACCELERATOR<small>اضغط باستمرار</small></button>
+ <button class="pedal" id="brake">
+  BRAKE<small>اضغط باستمرار</small>
+ </button>
+ <button class="pedal" id="accelerator">
+  ACCELERATOR<small>اضغط باستمرار</small>
+ </button>
 </div>
 <div class="status" id="status">ENGINE OFF · P</div>
 </div>
@@ -244,15 +474,26 @@ document.addEventListener('touchend',e=>{
 document.addEventListener('wheel',e=>{
  if(e.ctrlKey)e.preventDefault();
 },{passive:false});
-let speed=0,rpm=0,gear='P';
-let running=false,throttle=0,braking=false;
-let belt=false,muted=false,signalSide='';
-let fuel=75,trip=0;
+let speed=0;
+let rpm=0;
+let gear='P';
+let running=false;
+let throttle=0;
+let braking=false;
+let belt=false;
+let muted=false;
+let signalSide='';
+let fuel=75;
+let trip=0;
 let audio,osc,gain;
-let alarmTime=0,signalBlink=false;
+let alarmTime=0;
+let signalBlink=false;
 function polar(angle,r){
  let a=(angle-90)*Math.PI/180;
- return [110+Math.cos(a)*r,110+Math.sin(a)*r];
+ return [
+  110+Math.cos(a)*r,
+  110+Math.sin(a)*r
+ ];
 }
 function makeDial(tickId,numId,max,labelMultiplier=1){
  let ticks=document.getElementById(tickId);
@@ -260,16 +501,21 @@ function makeDial(tickId,numId,max,labelMultiplier=1){
  for(let i=0;i<=max*2;i++){
   let angle=-135+(i/(max*2))*270;
   let p1=polar(angle,91);
-  let p2=polar(angle,i%2===0?78:84);
+  let major=i%2===0;
+  let p2=polar(angle,major?77:84);
   let line=document.createElementNS('http://www.w3.org/2000/svg','line');
   line.setAttribute('x1',p1[0]);
   line.setAttribute('y1',p1[1]);
   line.setAttribute('x2',p2[0]);
   line.setAttribute('y2',p2[1]);
-  line.setAttribute('class',i%2===0?'major':'tick');
+  let redline=tickId==='rpmTicks' && i>=14;
+  line.setAttribute(
+   'class',
+   redline?'redTick':major?'major':'tick'
+  );
   ticks.appendChild(line);
-  if(i%2===0){
-   let p=polar(angle,66);
+  if(major){
+   let p=polar(angle,64);
    let t=document.createElementNS('http://www.w3.org/2000/svg','text');
    t.setAttribute('x',p[0]);
    t.setAttribute('y',p[1]);
@@ -314,7 +560,9 @@ function beep(freq=700,duration=.12){
  o.connect(g);
  g.connect(audio.destination);
  o.start();
- g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ g.gain.exponentialRampToValueAtTime(
+  .001,audio.currentTime+duration
+ );
  o.stop(audio.currentTime+duration);
 }
 function startEngine(){
@@ -363,8 +611,11 @@ function signal(s){
 }
 function toggleSound(){
  muted=!muted;
- document.getElementById('soundBtn').textContent=muted?'SOUND OFF':'SOUND ON';
- if(gain&&audio)gain.gain.setTargetAtTime(0,audio.currentTime,.1);
+ document.getElementById('soundBtn').textContent=
+  muted?'SOUND OFF':'SOUND ON';
+ if(gain&&audio){
+  gain.gain.setTargetAtTime(0,audio.currentTime,.1);
+ }
  if(!muted&&running)audioStart();
 }
 function bindPedal(id,fn){
@@ -383,19 +634,30 @@ bindPedal('brake',v=>braking=v);
 bindPedal('accelerator',v=>throttle=v);
 function update(){
  if(running){
-  if(gear==='D'||gear==='R'){
+  if(gear==='D'){
    if(throttle&&!braking&&fuel>0){
-    speed+=gear==='R'?-0.045:0.045;
-    speed=Math.max(0,Math.min(240,speed));
+    speed+=.045;
+    speed=Math.min(240,speed);
    }else if(braking){
     speed=Math.max(0,speed-.28);
    }else{
     speed=Math.max(0,speed-.025);
    }
   }
+  if(gear==='R'){
+   if(throttle&&!braking&&fuel>0){
+    speed=Math.max(0,speed-.045);
+   }else if(braking){
+    speed=Math.min(0,speed+.28);
+   }
+  }
   let target=850+throttle*1800+speed*12;
-  if(gear==='P'||gear==='N')target=850+throttle*3000;
-  if(gear==='R')target=Math.min(target,2200);
+  if(gear==='P'||gear==='N'){
+   target=850+throttle*3000;
+  }
+  if(gear==='R'){
+   target=Math.min(target,2200);
+  }
   rpm+=(target-rpm)*.06;
  }else{
   speed=Math.max(0,speed-.12);
@@ -403,12 +665,24 @@ function update(){
  }
  needle('speedNeedle',speed,280);
  needle('rpmNeedle',rpm/1000,8);
- document.getElementById('digitalSpeed').textContent=Math.round(speed);
- document.getElementById('trip').textContent=trip.toFixed(1);
- document.getElementById('fuelInfo').textContent='⛽ '+Math.round(fuel)+'%';
- document.getElementById('status').textContent=(running?'ENGINE RUNNING':'ENGINE OFF')+' · '+gear;
- if(speed>0&&running)trip+=speed/3600000;
- if(running&&throttle&&fuel>0)fuel-=.00015;
+ document.getElementById('digitalSpeed').textContent=
+  Math.round(speed);
+ document.getElementById('trip').textContent=
+  trip.toFixed(1);
+ document.getElementById('fuelInfo').textContent=
+  Math.round(fuel)+'%';
+ document.getElementById('fuelFill').style.width=
+  fuel+'%';
+ document.getElementById('rangeInfo').textContent=
+  Math.round(fuel*3.65);
+ document.getElementById('status').textContent=
+  (running?'ENGINE RUNNING':'ENGINE OFF')+' · '+gear;
+ if(speed>0&&running){
+  trip+=speed/3600000;
+ }
+ if(running&&throttle&&fuel>0){
+  fuel=Math.max(0,fuel-.00015);
+ }
  if(speed>=120&&Date.now()-alarmTime>3000){
   beep(1000,.3);
   alarmTime=Date.now();
@@ -419,21 +693,32 @@ function update(){
   document.getElementById('warning').textContent='READY';
  }
  if(running&&!muted&&audio){
-  osc.frequency.setTargetAtTime(40+rpm*.045,audio.currentTime,.08);
-  gain.gain.setTargetAtTime(.015+throttle*.025,audio.currentTime,.1);
+  osc.frequency.setTargetAtTime(
+   40+rpm*.045,audio.currentTime,.08
+  );
+  gain.gain.setTargetAtTime(
+   .015+throttle*.025,audio.currentTime,.1
+  );
  }else if(gain&&audio){
-  gain.gain.setTargetAtTime(0,audio.currentTime,.1);
+  gain.gain.setTargetAtTime(
+   0,audio.currentTime,.1
+  );
  }
  requestAnimationFrame(update);
 }
 setInterval(()=>{
  let d=new Date();
- let t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ let t=d.toLocaleTimeString('en-US',{
+  hour:'numeric',
+  minute:'2-digit'
+ });
  document.getElementById('clock').textContent=t;
  document.getElementById('time').textContent=t;
  signalBlink=!signalBlink;
  if(signalSide){
-  let light=document.getElementById(signalSide==='left'?'leftLight':'rightLight');
+  let light=document.getElementById(
+   signalSide==='left'?'leftLight':'rightLight'
+  );
   light.classList.toggle('lit',signalBlink);
   if(signalBlink)beep(800,.08);
  }else{
