@@ -3,249 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Nissan Altima 2024 GCC Dashboard</title>
+<title>Nissan Altima 2024 GCC</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
-body{background:#030507;color:#fff;font-family:Arial,sans-serif}
+body{background:#050608;color:#fff;font-family:Arial,sans-serif}
 button{font-family:inherit;touch-action:none;user-select:none;-webkit-user-select:none}
-.dashboard{
+.app{
  width:100%;height:100dvh;min-height:0;
- display:flex;flex-direction:column;justify-content:center;align-items:center;
- padding:10px;
- background:radial-gradient(ellipse at 50% 42%,#1c252d 0%,#0a0e12 55%,#020304 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:8px;
+ background:radial-gradient(ellipse at center,#242c32 0%,#101519 52%,#030405 100%);
 }
-.top{
- width:min(100%,1000px);display:flex;justify-content:space-between;
- align-items:center;padding:5px 16px 10px;
- color:#cbd5dc;font-size:12px;letter-spacing:.5px
+.header{
+ width:min(100%,1050px);display:flex;justify-content:space-between;
+ align-items:center;padding:5px 15px 10px;color:#c6cdd2;font-size:12px
 }
-.logo{font-size:17px;font-weight:bold;letter-spacing:4px;color:#e7edf1}
+.brand{font-weight:bold;letter-spacing:5px;font-size:17px;color:#e5e8eb}
 .cluster{
- width:min(100%,1000px);
- display:grid;grid-template-columns:1fr 1.22fr 1fr;
- align-items:center;gap:7px;padding:13px 10px;
- border:2px solid #4a535b;border-radius:17px;
- background:linear-gradient(145deg,#20272d,#080b0e 55%,#171d22);
- box-shadow:0 18px 45px #000,inset 0 0 25px #000;
+ width:min(100%,1050px);
+ display:grid;grid-template-columns:1fr 1.04fr 1fr;
+ align-items:center;gap:8px;padding:13px 10px;
+ border:3px solid #42494e;border-radius:20px;
+ background:linear-gradient(145deg,#262d32,#080a0c 55%,#1c2227);
+ box-shadow:0 15px 45px #000,inset 0 0 22px #000;
  transition:filter .5s,box-shadow .5s;
 }
-.cluster.off{filter:brightness(.09)}
-.cluster.on{filter:brightness(1);box-shadow:0 18px 45px #000,0 0 22px #19394d,inset 0 0 25px #000}
-.dial{position:relative;width:100%;aspect-ratio:1}
+.cluster.off{filter:brightness(.08)}
+.cluster.on{filter:brightness(1);box-shadow:0 15px 45px #000,0 0 20px #263d4d,inset 0 0 22px #000}
+.gauge{width:100%;aspect-ratio:1;position:relative}
 svg{width:100%;height:100%;overflow:visible}
-.dialFace{fill:url(#face);stroke:#89949c;stroke-width:2}
-.dialInner{fill:none;stroke:#38434b;stroke-width:1}
-.tick{stroke:#aab4bb;stroke-width:1.2}
-.major{stroke:#f2f5f7;stroke-width:2.1}
-.redTick{stroke:#e45a52;stroke-width:2.2}
-.number{fill:#f4f6f8;font-size:12px;text-anchor:middle;dominant-baseline:middle}
-.gaugeTitle{fill:#c7d0d6;font-size:8px;text-anchor:middle;letter-spacing:.7px}
-.needle{stroke:#f5f6f7;stroke-width:2.7;stroke-linecap:round;filter:drop-shadow(0 0 2px #fff)}
-.hubOuter{fill:#222b32;stroke:#b8c3ca;stroke-width:1.5}
-.hub{fill:#dce2e6}
-.miniLabel{fill:#d0d7dc;font-size:7px;text-anchor:middle}
-.miniNumber{fill:#dce3e8;font-size:7px;text-anchor:middle}
-.miniNeedle{stroke:#f5f5f5;stroke-width:1.5;stroke-linecap:round}
-.screen{
- position:relative;overflow:hidden;min-width:0;
- height:72%;min-height:190px;
- border:1px solid #7b8c99;border-radius:3px;
- background:linear-gradient(180deg,#071522,#07101b 55%,#071522);
- box-shadow:inset 0 0 18px #000,0 0 8px #172d40;
- padding:7px 8px 6px;
- display:flex;flex-direction:column;justify-content:space-between;
- color:#e9f0f6;
+.face{fill:url(#face);stroke:#aab1b6;stroke-width:2}
+.faceLine{fill:none;stroke:#333d43;stroke-width:1}
+.tick{stroke:#c4cbd0;stroke-width:1.1}
+.major{stroke:#fff;stroke-width:2}
+.redTick{stroke:#e24c48;stroke-width:2.2}
+.number{fill:#f4f6f7;font-size:12px;text-anchor:middle;dominant-baseline:middle}
+.gaugeText{fill:#cbd2d7;font-size:8px;text-anchor:middle;letter-spacing:.6px}
+.needle{stroke:#f5f6f7;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 2px #fff)}
+.hubOuter{fill:#262e34;stroke:#d2d7db;stroke-width:1.3}
+.hubInner{fill:#d8dde0}
+.smallGaugeArc{fill:none;stroke:#b7c1c8;stroke-width:1.3}
+.smallGaugeText{fill:#dce1e4;font-size:7px;text-anchor:middle}
+.smallNeedle{stroke:#fff;stroke-width:1.4;stroke-linecap:round}
+.centerScreen{
+ position:relative;width:100%;height:72%;min-height:190px;
+ background:linear-gradient(180deg,#071522,#0a1722 55%,#07121b);
+ border:1px solid #84929c;border-radius:3px;
+ box-shadow:inset 0 0 20px #000,0 0 7px #172b3b;
+ display:flex;flex-direction:column;overflow:hidden;padding:7px 8px;
 }
-.screen:before{content:"";position:absolute;inset:3px;border:1px solid #293b4a;pointer-events:none}
-.screenTop,.screenBottom{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#e0eaf0;position:relative;z-index:1}
-.screenTop{padding:0 2px 5px;border-bottom:1px solid #526c81}
-.screenBottom{padding-top:5px;border-top:1px solid #526c81}
-.compass{display:flex;justify-content:space-around;color:#aebdca;font-size:9px;letter-spacing:1px;padding:5px 0 1px}
-.compass .selected{color:white;font-weight:bold}
-.screenContent{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
-.carSvg{width:52%;height:100%;max-height:105px}
-.sideInfo{font-size:8px;line-height:1.8;color:#d9e3eb;text-align:center}
-.sideInfo span{display:block;color:#aebdca}
-.blueLine{height:2px;background:#466d8b;box-shadow:0 0 5px #4380b0;margin:2px 0}
-.bottomData{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#e5edf2}
-.gearBox{font-size:16px;border:1px solid #8193a0;min-width:26px;text-align:center;padding:1px 5px}
-.screenPage{display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-.screenPage.active{display:flex}
-.pageHeading{font-size:10px;letter-spacing:1px;color:#b9cbd9;margin-bottom:8px}
-.pageValue{font-size:25px;color:#fff}
-.pageSub{font-size:9px;color:#aebdca;margin-top:5px}
-.warningText{font-size:12px;color:#f5d16a;line-height:1.8}
-.menuRows{font-size:9px;line-height:2.1;color:#d8e4ec;text-align:left}
-.menuRows .chosen{color:#fff;background:#234563;padding:2px 8px}
-.fuelArc{fill:none;stroke:#d8e0e5;stroke-width:2}
-.lights{width:min(100%,680px);display:flex;justify-content:space-around;align-items:center;padding:10px 0 6px;font-size:17px;color:#87939b}
-.red{color:#ff4848;text-shadow:0 0 8px #ff3535}
-.yellow{color:#ffd15c;text-shadow:0 0 8px #ffbd39}
-.green{color:#4df18a;text-shadow:0 0 8px #3cff84}
-.blue{color:#51cfff;text-shadow:0 0 8px #36bfff}
-.blink{opacity:.12}
-.controls{width:min(100%,780px);display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:5px}
+.centerScreen:after{content:"";position:absolute;inset:3px;border:1px solid #263c4b;pointer-events:none}
+.screenHeader,.screenFooter{
+ position:relative;z-index:2;display:flex;justify-content:space-between;
+ align-items:center;color:#dce5eb;font-size:9px
+}
+.screenHeader{padding:1px 2px 6px;border-bottom:1px solid #526c80}
+.screenFooter{padding:6px 2px 0;border-top:1px solid #526c80}
+.screenBody{position:relative;z-index:1;flex:1;min-height:0}
+.page{display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.page.active{display:flex}
+.pageTitle{font-size:10px;letter-spacing:1.3px;color:#b9cbd8;margin-bottom:8px}
+.pageValue{font-size:26px;color:#fff}
+.pageSub{font-size:9px;color:#aabac6;margin-top:5px}
+.blueLine{height:1px;background:#3b5d76;margin:4px 0;box-shadow:0 0 5px #315c7d}
+.vehicleLayout{display:flex;width:100%;height:100%;align-items:center;justify-content:space-around}
+.vehicleSide{font-size:8px;color:#c5d4df;line-height:2}
+.vehicleSide span{display:block;color:#91aabe}
+.car{width:53%;max-height:110px}
+.menuList{font-size:9px;line-height:2.1;text-align:left;color:#d6e2e9}
+.menuList .selected{background:#23465f;color:#fff;padding:2px 9px}
+.warning{font-size:11px;color:#f2d47a;line-height:1.8}
+.bigSpeed{font-size:31px;font-weight:300;color:#fff}
+.infoRows{display:flex;justify-content:space-around;width:100%;font-size:8px;color:#dce5eb}
+.infoRows span{display:block;color:#9eb0bd;margin-bottom:3px}
+.lights{
+ width:min(100%,700px);display:flex;justify-content:space-around;
+ padding:10px 0 5px;color:#8f9ba3;font-size:17px
+}
+.red{color:#ff4545;text-shadow:0 0 8px #f33}
+.green{color:#5af58b;text-shadow:0 0 8px #4f8}
+.yellow{color:#ffd05b;text-shadow:0 0 8px #fa3}
+.blue{color:#53d2ff;text-shadow:0 0 8px #3bf}
+.blink{opacity:.15}
+.controls{width:min(100%,800px);display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:5px}
 button{
- background:linear-gradient(#29343d,#11181e);color:#edf3f6;
- border:1px solid #63717b;border-radius:5px;padding:9px 13px;font-size:11px
+ color:#f3f6f8;background:linear-gradient(#303941,#151b20);
+ border:1px solid #66737c;border-radius:5px;padding:9px 12px;font-size:11px
 }
-button:active{background:#52616c}
-.start{background:linear-gradient(#9a7845,#634a26);border-color:#c5a36b}
-.active{background:#80623b!important;border-color:#c4a16a}
-.pedals{display:flex;justify-content:center;gap:12px;width:min(100%,400px);padding:5px}
-.pedal{flex:1;height:43px;background:linear-gradient(#3b454d,#10161b);border:1px solid #75818a;border-radius:6px}
-.pedal small{display:block;font-size:9px;color:#b9c5cc;margin-top:3px}
-.status{font-size:9px;color:#9aa8b1;padding:4px;text-align:center}
+button:active{background:#59656d}
+.start{background:linear-gradient(#9c7845,#604722);border-color:#c7a46b}
+.pedalRow{display:flex;gap:12px;width:min(100%,400px);padding:5px}
+.pedal{height:42px;flex:1;background:linear-gradient(#414a51,#12181d);border:1px solid #7a858c}
+.pedal small{display:block;color:#c3cbd0;font-size:9px;margin-top:3px}
+.status{font-size:9px;color:#9ba7af;padding:4px;text-align:center}
 @media(max-width:600px){
- .dashboard{padding:5px}
- .top{padding:4px 8px 7px;font-size:10px}
- .logo{font-size:14px}
- .cluster{gap:2px;padding:5px 3px;border-radius:10px}
- .screen{height:72%;min-height:130px;padding:5px 4px}
- .screenTop,.screenBottom{font-size:7px}
- .compass{font-size:7px;letter-spacing:0}
- .sideInfo{font-size:6px;line-height:1.7}
- .pageHeading{font-size:8px}
+ .app{padding:4px}
+ .header{padding:3px 8px 6px;font-size:10px}
+ .brand{font-size:14px}
+ .cluster{gap:2px;padding:5px 3px;border-radius:11px}
+ .centerScreen{min-height:130px;padding:5px 4px}
+ .screenHeader,.screenFooter{font-size:7px}
+ .pageTitle{font-size:8px}
  .pageValue{font-size:20px}
- .warningText{font-size:9px}
+ .vehicleSide{font-size:6px}
  .number{font-size:10px}
- .gaugeTitle{font-size:7px}
- .lights{padding:7px 0 3px;font-size:14px}
- button{padding:9px 9px;font-size:9px}
- .pedal{height:40px}
+ .gaugeText{font-size:7px}
+ .lights{font-size:14px;padding:6px 0 3px}
+ button{font-size:9px;padding:8px 9px}
+ .pedal{height:37px}
 }
 @media(max-height:650px){
- .dashboard{padding:3px}
- .top{padding:2px 8px 4px}
+ .app{padding:3px}
+ .header{padding:2px 8px 4px}
  .cluster{padding:4px}
- .screen{min-height:105px}
+ .centerScreen{min-height:105px}
  .lights{padding:3px}
- .controls{gap:4px;padding:2px}
- button{padding:7px 9px}
- .pedal{height:33px}
+ .controls{padding:2px;gap:4px}
+ button{padding:7px 8px}
+ .pedal{height:32px}
  .status{padding:2px}
 }
 </style>
 </head>
 <body>
-<div class="dashboard">
- <div class="top">
-  <span id="clock">7:04 PM</span>
-  <span class="logo">NISSAN</span>
-  <span id="outsideTemp">33°C</span>
+<div class="app">
+ <div class="header">
+  <span id="clock">12:00 PM</span>
+  <span class="brand">NISSAN</span>
+  <span>33°C</span>
  </div>
  <div class="cluster off" id="cluster">
-  <!-- TACHOMETER -->
-  <div class="dial">
+  <div class="gauge">
    <svg viewBox="0 0 220 220">
     <defs>
      <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#171d22"/>
+      <stop offset="0%" stop-color="#171d21"/>
       <stop offset="100%" stop-color="#030507"/>
      </linearGradient>
     </defs>
-    <circle class="dialFace" cx="110" cy="110" r="104"/>
-    <circle class="dialInner" cx="110" cy="110" r="96"/>
+    <circle class="face" cx="110" cy="110" r="104"/>
+    <circle class="faceLine" cx="110" cy="110" r="96"/>
     <g id="rpmTicks"></g><g id="rpmNumbers"></g>
-    <text x="110" y="48" class="gaugeTitle">x1000 r/min</text>
-    <line id="rpmNeedle" class="needle" x1="110" y1="110" x2="110" y2="27"/>
+    <text x="110" y="47" class="gaugeText">x1000 r/min</text>
+    <line id="rpmNeedle" class="needle" x1="110" y1="110" x2="110" y2="28"/>
     <circle class="hubOuter" cx="110" cy="110" r="9"/>
-    <circle class="hub" cx="110" cy="110" r="4"/>
-    <text x="110" y="135" class="gaugeTitle">RPM</text>
-    <text x="49" y="177" class="miniLabel">C</text>
-    <text x="171" y="177" class="miniLabel">H</text>
-    <path d="M58 165 Q72 181 87 165" fill="none" stroke="#b7c1c8" stroke-width="1"/>
-    <line id="tempNeedle" class="miniNeedle" x1="72" y1="173" x2="72" y2="163"/>
-    <text x="110" y="194" class="gaugeTitle">ENGINE</text>
+    <circle class="hubInner" cx="110" cy="110" r="4"/>
+    <text x="110" y="135" class="gaugeText">RPM</text>
+    <path d="M45 168 Q62 185 80 168" class="smallGaugeArc"/>
+    <text x="47" y="181" class="smallGaugeText">C</text>
+    <text x="79" y="181" class="smallGaugeText">H</text>
+    <line id="tempNeedle" class="smallNeedle" x1="63" y1="177" x2="63" y2="166"/>
+    <text x="110" y="196" class="gaugeText">ENGINE TEMP</text>
    </svg>
   </div>
-  <!-- CENTRAL INFORMATION DISPLAY -->
-  <div class="screen">
-   <div class="screenTop">
-    <span id="screenTime">7:04 PM</span>
-    <span id="screenTemp">33°C</span>
-    <span id="screenCompass">N</span>
-   </div>
-   <div class="compass">
-    <span>W</span><span>NW</span><span class="selected">N</span><span>NE</span><span>E</span>
+  <div class="centerScreen">
+   <div class="screenHeader">
+    <span id="screenTime">12:00 PM</span>
+    <span>33°C</span>
+    <span>N</span>
    </div>
    <div class="blueLine"></div>
-   <div class="screenContent">
-    <div class="screenPage active" id="pageVehicle">
-     <div style="display:flex;width:100%;align-items:center;justify-content:space-around">
-      <div class="sideInfo"><span id="leftAssist">◀</span>Forward<br>Blind spot</div>
-      <svg class="carSvg" viewBox="0 0 120 100">
+   <div class="screenBody">
+    <div class="page active" id="vehiclePage">
+     <div class="vehicleLayout">
+      <div class="vehicleSide"><span>◀</span>Vehicle<br>Info</div>
+      <svg class="car" viewBox="0 0 120 150">
        <defs>
-        <linearGradient id="carPaint" x1="0" y1="0" x2="1" y2="1">
-         <stop offset="0" stop-color="#d8e3eb"/>
-         <stop offset=".5" stop-color="#728b9e"/>
-         <stop offset="1" stop-color="#d5e1e9"/>
+        <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+         <stop offset="0" stop-color="#e4ebef"/>
+         <stop offset=".5" stop-color="#758d9f"/>
+         <stop offset="1" stop-color="#dce6ec"/>
         </linearGradient>
        </defs>
-       <path d="M39 8 Q60 2 81 8 L94 24 L102 70 Q101 84 89 88 L31 88 Q19 84 18 70 L26 24 Z" fill="#1b2c3a" stroke="#a9c0d0" stroke-width="1.5"/>
-       <path d="M39 12 Q60 7 81 12 L91 29 L29 29 Z" fill="#7892a4" stroke="#d0e0ea" stroke-width="1"/>
-       <path d="M29 34 L91 34 L96 66 L24 66 Z" fill="url(#carPaint)" stroke="#dce8ef" stroke-width="1"/>
-       <path d="M25 70 L95 70 L88 83 L32 83 Z" fill="#33495a" stroke="#aabfce" stroke-width="1"/>
-       <path d="M21 39 L12 44 L12 57 L24 56 M99 39 L108 44 L108 57 L96 56" fill="#273d4c" stroke="#b7cbd8" stroke-width="1"/>
-       <rect x="27" y="39" width="7" height="12" rx="2" fill="#d7e6ee"/>
-       <rect x="86" y="39" width="7" height="12" rx="2" fill="#d7e6ee"/>
-       <rect x="28" y="72" width="8" height="5" rx="1" fill="#e34e4e"/>
-       <rect x="84" y="72" width="8" height="5" rx="1" fill="#e34e4e"/>
-       <path d="M48 17 L72 17 M45 61 L75 61" stroke="#d7e4eb" stroke-width="1" opacity=".6"/>
+       <path d="M38 7 Q60 1 82 7 L96 25 L104 105 Q104 126 88 135 L32 135 Q16 126 16 105 L24 25 Z" fill="#1d3040" stroke="#9fb6c7" stroke-width="2"/>
+       <path d="M39 13 Q60 8 81 13 L91 34 L29 34 Z" fill="#66859c" stroke="#c4d5df"/>
+       <path d="M28 40 L92 40 L98 83 L22 83 Z" fill="url(#paint)" stroke="#dce7ed"/>
+       <path d="M22 88 L98 88 L92 121 L28 121 Z" fill="#40596b" stroke="#b6c8d3"/>
+       <path d="M25 42 L14 49 L14 68 L24 66 M95 42 L106 49 L106 68 L96 66" fill="#263e50" stroke="#aabfce"/>
+       <rect x="27" y="45" width="7" height="12" rx="2" fill="#e7edf1"/>
+       <rect x="86" y="45" width="7" height="12" rx="2" fill="#e7edf1"/>
+       <rect x="27" y="105" width="10" height="8" rx="2" fill="#e34b4b"/>
+       <rect x="83" y="105" width="10" height="8" rx="2" fill="#e34b4b"/>
+       <path d="M42 18 L78 18 M43 96 L77 96" stroke="#d5e0e7" opacity=".7"/>
       </svg>
-      <div class="sideInfo"><span id="rightAssist">◎</span>Lane<br>Assist</div>
+      <div class="vehicleSide"><span>◎</span>Driver<br>Assist</div>
      </div>
     </div>
-<div class="screenPage" id="pageTrip">
- <div class="pageHeading">DRIVE COMPUTER</div>
- <div class="pageValue" id="tripValue">0.0 km</div>
- <div class="pageSub">TRIP A</div>
- <div class="pageSub">ODO 067878 km</div>
-</div>
-<div class="screenPage" id="pageFuel">
- <div class="pageHeading">FUEL ECONOMY</div>
- <div class="pageValue" id="fuelPage">75%</div>
- <div class="pageSub">DISTANCE TO EMPTY</div>
- <div class="pageSub" id="rangePage">274 km</div>
-</div>
-<div class="screenPage" id="pageWarnings">
- <div class="pageHeading">WARNING MESSAGES</div>
- <div class="warningText" id="warningPage">No warnings</div>
-</div>
-<div class="screenPage" id="pageSettings">
- <div class="pageHeading">SETTINGS</div>
- <div class="menuRows">
-  <div class="chosen">Vehicle Settings</div>
-  <div>Driver Assistance</div>
-  <div>Maintenance</div>
-  <div>Clock</div>
- </div>
-</div>
+    <div class="page" id="tripPage">
+     <div class="pageTitle">DRIVE COMPUTER</div>
+     <div class="pageValue" id="tripValue">0.0 km</div>
+     <div class="pageSub">TRIP A</div>
+     <div class="pageSub" id="odoValue">ODO 000000 km</div>
+    </div>
+    <div class="page" id="fuelPage">
+     <div class="pageTitle">FUEL ECONOMY</div>
+     <div class="pageValue" id="fuelValue">75%</div>
+     <div class="pageSub">DISTANCE TO EMPTY</div>
+     <div class="pageSub" id="rangeValue">274 km</div>
+    </div>
+    <div class="page" id="warningsPage">
+     <div class="pageTitle">WARNING MESSAGES</div>
+     <div class="warning" id="warningText">No warnings</div>
+    </div>
+    <div class="page" id="settingsPage">
+     <div class="pageTitle">SETTINGS</div>
+     <div class="menuList">
+      <div class="selected">Vehicle Settings</div>
+      <div>Driver Assistance</div>
+      <div>Maintenance</div>
+      <div>Clock</div>
+     </div>
+    </div>
    </div>
    <div class="blueLine"></div>
-   <div class="screenBottom">
-    <span id="odo">067878 km</span>
-    <span class="gearBox" id="gearDisplay">P</span>
-    <span id="rangeInfo">274 km</span>
+   <div class="screenFooter">
+    <span id="odoFooter">000000 km</span>
+    <span id="gearDisplay" style="font-size:16px;border:1px solid #8095a4;padding:1px 7px">P</span>
+    <span id="rangeFooter">274 km</span>
    </div>
   </div>
-  <!-- SPEEDOMETER -->
-  <div class="dial">
+  <div class="gauge">
    <svg viewBox="0 0 220 220">
-    <circle class="dialFace" cx="110" cy="110" r="104"/>
-    <circle class="dialInner" cx="110" cy="110" r="96"/>
+    <circle class="face" cx="110" cy="110" r="104"/>
+    <circle class="faceLine" cx="110" cy="110" r="96"/>
     <g id="speedTicks"></g><g id="speedNumbers"></g>
-    <text x="110" y="48" class="gaugeTitle">km/h</text>
-    <line id="speedNeedle" class="needle" x1="110" y1="110" x2="110" y2="27"/>
+    <text x="110" y="47" class="gaugeText">km/h</text>
+    <line id="speedNeedle" class="needle" x1="110" y1="110" x2="110" y2="28"/>
     <circle class="hubOuter" cx="110" cy="110" r="9"/>
-    <circle class="hub" cx="110" cy="110" r="4"/>
-    <text x="110" y="135" class="gaugeTitle">km/h</text>
-    <text x="48" y="177" class="miniLabel">E</text>
-    <text x="172" y="177" class="miniLabel">F</text>
-    <path d="M137 165 Q152 181 168 165" class="fuelArc"/>
-    <line id="fuelNeedle" class="miniNeedle" x1="152" y1="173" x2="152" y2="163"/>
-    <text x="110" y="194" class="gaugeTitle">SPEED</text>
+    <circle class="hubInner" cx="110" cy="110" r="4"/>
+    <text x="110" y="135" class="gaugeText">SPEED</text>
+    <path d="M140 168 Q158 185 176 168" class="smallGaugeArc"/>
+    <text x="140" y="181" class="smallGaugeText">E</text>
+    <text x="176" y="181" class="smallGaugeText">F</text>
+    <line id="fuelNeedle" class="smallNeedle" x1="158" y1="177" x2="158" y2="166"/>
+    <text x="110" y="196" class="gaugeText">FUEL</text>
    </svg>
   </div>
  </div>
@@ -265,10 +257,10 @@ button:active{background:#52616c}
   <button onclick="toggleBelt()">SEAT BELT</button>
   <button onclick="signal('left')">◀</button>
   <button onclick="signal('right')">▶</button>
-  <button onclick="nextPage()">INFO ◉</button>
-  <button onclick="toggleSound()" id="soundBtn">SOUND ON</button>
+  <button onclick="nextPage()">INFO</button>
+  <button id="soundBtn" onclick="toggleSound()">SOUND ON</button>
  </div>
- <div class="pedals">
+ <div class="pedalRow">
   <button class="pedal" id="brake">BRAKE<small>Hold</small></button>
   <button class="pedal" id="accelerator">ACCELERATOR<small>Hold</small></button>
  </div>
@@ -286,7 +278,7 @@ document.addEventListener('touchmove',e=>{
 },{passive:false});
 let lastTouch=0;
 document.addEventListener('touchend',e=>{
- const now=Date.now();
+ let now=Date.now();
  if(now-lastTouch<300)e.preventDefault();
  lastTouch=now;
 },{passive:false});
@@ -298,7 +290,8 @@ let throttle=false,braking=false,belt=false,muted=false;
 let signalSide='',signalBlink=false,fuel=75,trip=0;
 let audio=null,osc=null,gain=null,alarmTime=0;
 let pageIndex=0;
-const pages=['pageVehicle','pageTrip','pageFuel','pageWarnings','pageSettings'];
+const pages=['vehiclePage','tripPage','fuelPage','warningsPage','settingsPage'];
+const odo=6757;
 function polar(angle,r){
  const a=(angle-90)*Math.PI/180;
  return [110+Math.cos(a)*r,110+Math.sin(a)*r];
@@ -335,21 +328,21 @@ function needle(id,value,max){
  el.setAttribute('x2',p[0]);el.setAttribute('y2',p[1]);
 }
 function miniNeedle(id,value){
+ const cx=id==='fuelNeedle'?158:63;
+ const cy=177;
  const angle=-50+(Math.max(0,Math.min(value,100))/100)*100;
  const a=(angle-90)*Math.PI/180;
- const cx= id==='fuelNeedle'?152:72;
- const cy=173;
- const p=[cx+Math.cos(a)*10,cy+Math.sin(a)*10];
+ const x=cx+Math.cos(a)*11,y=cy+Math.sin(a)*11;
  const el=document.getElementById(id);
  el.setAttribute('x1',cx);el.setAttribute('y1',cy);
- el.setAttribute('x2',p[0]);el.setAttribute('y2',p[1]);
+ el.setAttribute('x2',x);el.setAttribute('y2',y);
 }
 function audioStart(){
  if(muted)return;
  if(!audio){
   audio=new(window.AudioContext||window.webkitAudioContext)();
   osc=audio.createOscillator();gain=audio.createGain();
-  osc.type='sawtooth';osc.frequency.value=50;gain.gain.value=0;
+  osc.type='sawtooth';osc.frequency.value=45;gain.gain.value=0;
   osc.connect(gain);gain.connect(audio.destination);osc.start();
  }
  if(audio.state==='suspended')audio.resume();
@@ -358,7 +351,7 @@ function beep(freq=700,duration=.12){
  if(muted)return;
  audioStart();if(!audio)return;
  const o=audio.createOscillator(),g=audio.createGain();
- o.frequency.value=freq;g.gain.value=.045;
+ o.frequency.value=freq;g.gain.value=.04;
  o.connect(g);g.connect(audio.destination);o.start();
  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
  o.stop(audio.currentTime+duration);
@@ -372,7 +365,7 @@ function startEngine(){
   document.getElementById('engineLight').className='green';
   beep(500,.3);
  }else{
-  if(speed>1){showWarning('STOP VEHICLE FIRST');beep(300,.2);return}
+  if(speed>1){setWarning('STOP VEHICLE FIRST');beep(300,.2);return}
   running=false;throttle=false;rpm=0;
   document.getElementById('cluster').classList.remove('on');
   document.getElementById('cluster').classList.add('off');
@@ -408,8 +401,8 @@ function nextPage(){
  pages.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===pageIndex));
  beep(600,.06);
 }
-function showWarning(msg){
- document.getElementById('warningPage').textContent=msg;
+function setWarning(msg){
+ document.getElementById('warningText').textContent=msg;
 }
 function bindPedal(id,fn){
  const el=document.getElementById(id);
@@ -433,7 +426,7 @@ function update(){
    if(throttle&&!braking&&fuel>0)speed=Math.min(35,speed+.035);
    else if(braking)speed=Math.max(0,speed-.32);
    else speed=Math.max(0,speed-.025);
-  }else if(gear==='P'||gear==='N'){
+  }else{
    if(braking)speed=Math.max(0,speed-.32);
    else speed=Math.max(0,speed-.02);
   }
@@ -448,21 +441,26 @@ function update(){
  needle('rpmNeedle',rpm/1000,8);
  miniNeedle('fuelNeedle',fuel);
  miniNeedle('tempNeedle',78);
+ const range=Math.round(fuel*3.65);
  document.getElementById('tripValue').textContent=trip.toFixed(1)+' km';
- document.getElementById('fuelPage').textContent=Math.round(fuel)+'%';
- document.getElementById('rangePage').textContent=Math.round(fuel*3.65)+' km';
- document.getElementById('rangeInfo').textContent=Math.round(fuel*3.65)+' km';
+ document.getElementById('fuelValue').textContent=Math.round(fuel)+'%';
+ document.getElementById('rangeValue').textContent=range+' km';
+ document.getElementById('rangeFooter').textContent=range+' km';
+ document.getElementById('odoValue').textContent='ODO '+String(odo+Math.floor(trip)).padStart(6,'0')+' km';
+ document.getElementById('odoFooter').textContent=String(odo+Math.floor(trip)).padStart(6,'0')+' km';
  document.getElementById('status').textContent=(running?'ENGINE RUNNING':'ENGINE OFF')+' · '+gear+' · '+Math.round(speed)+' km/h';
  if(speed>0&&running)trip+=speed/3600000;
  if(running&&throttle&&fuel>0)fuel=Math.max(0,fuel-.00012);
  if(speed>=120&&Date.now()-alarmTime>3000){
-  beep(1000,.25);alarmTime=Date.now();showWarning('SPEED WARNING');
+  beep(1000,.25);alarmTime=Date.now();setWarning('SPEED WARNING');
  }else if(!running){
-  showWarning('ENGINE OFF');
+  setWarning('ENGINE OFF');
  }else if(!belt){
-  showWarning('PLEASE FASTEN SEAT BELT');
+  setWarning('PLEASE FASTEN SEAT BELT');
+ }else if(fuel<=5){
+  setWarning('LOW FUEL');
  }else{
-  showWarning('No warnings');
+  setWarning('No warnings');
  }
  if(running&&!muted&&audio){
   osc.frequency.setTargetAtTime(45+rpm*.045,audio.currentTime,.08);
@@ -473,11 +471,9 @@ function update(){
  requestAnimationFrame(update);
 }
 function updateClock(){
- const d=new Date();
- const t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
  document.getElementById('clock').textContent=t;
  document.getElementById('screenTime').textContent=t;
- document.getElementById('screenTemp').textContent='33°C';
 }
 setInterval(()=>{
  updateClock();
