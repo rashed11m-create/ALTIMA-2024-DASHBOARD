@@ -1,98 +1,334 @@
-from pathlib import Path
-
-html = r'''<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#080a0d">
-<title>2027 Mercedes-AMG G 63 | W465 Digital Cockpit Simulator</title>
+<meta name="theme-color" content="#080909">
+<title>Land Cruiser GX 1998 — Instrument Cluster Simulator</title>
 <style>
-:root{--bg:#080a0d;--panel:#10151b;--panel2:#151c24;--line:#303943;--gold:#d7b56d;--white:#edf1f4;--muted:#8d9aa6;--red:#e45b55;--green:#67c89b;--blue:#7db5d9;--scale:1}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29313a 0,#10151b 38%,#080a0d 78%);min-height:100vh;padding:12px 10px 40px}.app{max-width:1180px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 2px 12px}.brand{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800}.sub{font-size:9px;color:var(--muted);letter-spacing:1.6px;margin-top:4px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 10px;color:var(--muted);font-size:9px;letter-spacing:1px}.cockpit{background:linear-gradient(160deg,#171e26,#07090c 75%);border:1px solid #3b444d;border-radius:20px;padding:10px;box-shadow:0 22px 65px #000b,inset 0 1px #ffffff12}.bezel{border:1px solid #303a44;border-radius:14px;background:#030507;padding:8px;box-shadow:inset 0 0 22px #000}.screen{min-height:270px;position:relative;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at 50% 55%,#18212a,#070a0e 72%);padding:8px}.screenhead{height:22px;display:flex;align-items:center;justify-content:space-between;color:#aab4bc;font-size:9px;letter-spacing:1.5px;padding:0 8px}.headright{display:flex;gap:12px;align-items:center}.dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--green);margin-right:4px}.layoutname{color:var(--gold);font-weight:800}.mainview{min-height:230px;display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:center;gap:4px}.gauge{width:100%;max-width:310px;justify-self:center;position:relative}.gauge svg{width:100%;display:block;overflow:visible}.gauge .value{font-size:42px;font-weight:300;fill:#f4f5f6;letter-spacing:-2px}.gauge .unit{font-size:10px;fill:#9aa7b2;letter-spacing:2px}.gauge .label{font-size:9px;fill:#9aa7b2;letter-spacing:2px}.gauge .tick{stroke:#9aa4ac;stroke-width:1.5;opacity:.75}.gauge .major{stroke:#e0e4e7;stroke-width:2}.gauge .needle{stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 4px #d7b56d88)}.gauge .hub{fill:#e8d5a5;stroke:#3a2e19;stroke-width:3}.center{min-width:0;text-align:center;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}.logo{font-size:10px;letter-spacing:4px;color:#d6dce0;font-weight:700}.amg{font-size:13px;letter-spacing:5px;color:var(--gold);font-weight:900}.gear{font-size:44px;font-weight:300;line-height:1}.gearlabel{font-size:8px;letter-spacing:2px;color:var(--muted)}.centerrow{display:flex;gap:18px;align-items:center;justify-content:center}.mini{text-align:center}.mini b{font-size:13px;font-weight:600}.mini span{display:block;color:var(--muted);font-size:8px;letter-spacing:1px;margin-top:3px}.bar{height:4px;width:68px;background:#27313a;border-radius:5px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:60%}.warningrow{min-height:20px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;color:#e7c86c;font-size:10px}.warningrow .warn{color:var(--red)}.statusline{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #252d35;padding:7px 7px 1px;color:#8d9aa6;font-size:8px;letter-spacing:1px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}.tile{background:#111820;border:1px solid #28333d;border-radius:8px;padding:8px;min-width:0}.tile small{display:block;color:var(--muted);font-size:8px;letter-spacing:1px}.tile strong{display:block;font-size:15px;font-weight:600;margin-top:5px;white-space:nowrap}.tile em{font-style:normal;font-size:8px;color:var(--muted)}.panel{background:linear-gradient(145deg,#121820,#0b0f14);border:1px solid #28323c;border-radius:13px;padding:12px;margin-top:11px}.title{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800;margin-bottom:10px}.row{display:flex;gap:7px;flex-wrap:wrap}.btn,select,input{font:inherit}.btn{background:linear-gradient(#202a34,#141b22);border:1px solid #35414c;color:#dfe5e9;border-radius:8px;padding:10px 11px;font-size:10px;letter-spacing:.7px;min-height:39px;cursor:pointer}.btn small{display:block;color:#8996a1;font-size:8px;margin-top:4px;letter-spacing:0}.btn.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #d7b56d33;color:#f3d99c;background:linear-gradient(#332c1d,#171a1c)}.btn.red{border-color:var(--red);color:#ffaaa5}.btn:active{transform:scale(.98)}.select{background:#111820;border:1px solid #35414c;color:#eee;border-radius:7px;padding:10px;min-width:130px;font-size:11px}.field{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:9px;letter-spacing:.7px;min-width:110px;flex:1}.field input{width:100%;accent-color:var(--gold)}.field select{width:100%}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.map{display:none;position:absolute;inset:22px 0 0;background:#101c1c}.map svg{width:100%;height:100%}.maptag{position:absolute;background:#071014dd;border:1px solid #34434a;border-radius:6px;padding:7px 9px;font-size:9px}.offroad{display:none;grid-template-columns:1.1fr 1fr;gap:8px;padding:8px;min-height:225px}.offtile{background:#111a21;border:1px solid #2a3741;border-radius:9px;padding:10px;text-align:center}.offtile .big{font-size:26px;color:var(--gold);margin:12px 0}.offtile small{font-size:8px;color:var(--muted);letter-spacing:1px}.offtile b{font-size:13px}.compass{width:115px;height:115px;border:2px solid #56616a;border-radius:50%;margin:8px auto;position:relative;background:radial-gradient(#25303a,#0a0e12)}.compass:before{content:"N";position:absolute;top:5px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold)}.compass:after{content:"";position:absolute;left:50%;top:22px;width:3px;height:37px;background:linear-gradient(var(--red) 50%,#b6c0c8 50%);transform:translateX(-50%) rotate(24deg);transform-origin:bottom}.assistance{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:10px;min-height:220px}.assistbox{background:#101820;border:1px solid #2b3741;border-radius:9px;padding:14px;text-align:center}.assisticon{font-size:33px;color:var(--gold);margin:20px}.transparent{display:none;position:absolute;inset:25px 0 0;background:linear-gradient(#152027,#080d11);align-items:center;justify-content:center;flex-direction:column;gap:10px}.vehicle{width:170px;height:245px;border:2px solid #8b9aa2;border-radius:52px 52px 35px 35px;position:relative;background:linear-gradient(90deg,#26343c,#101820,#293740);transform:perspective(400px) rotateX(8deg)}.vehicle:before{content:"";position:absolute;top:40px;left:25px;right:25px;height:75px;border:1px solid #92a6b2;border-radius:30px 30px 10px 10px;background:#172e3b99}.vehicle:after{content:"";position:absolute;bottom:36px;left:20px;right:20px;height:45px;border:1px solid #6e818a;border-radius:8px;background:#9cb7c522}.roadbeam{position:absolute;top:210px;width:210px;height:80px;background:linear-gradient(transparent,#d7b56d44);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}.controlstrip{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:8px}.note{font-size:9px;line-height:1.5;color:#85929c;margin-top:9px}.foot{text-align:center;color:#65717b;font-size:8px;letter-spacing:1px;margin:15px 0}.hidden{display:none!important}.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:15px}.modalbox{max-width:520px;width:100%;background:#121a22;border:1px solid #53606b;border-radius:14px;padding:18px;max-height:80vh;overflow:auto}.modalbox h3{color:var(--gold);font-size:12px;letter-spacing:2px}.modalbox p{color:#bdc6cd;font-size:11px;line-height:1.6}.smallbtn{padding:7px 10px}
-@media(max-width:640px){body{padding:8px 6px 30px}.cockpit{padding:5px;border-radius:14px}.bezel{padding:4px}.screen{padding:4px;min-height:260px}.mainview{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;min-height:225px}.gauge{max-width:190px}.gauge .value{font-size:36px}.center{grid-column:1/-1;grid-row:1;flex-direction:row;flex-wrap:wrap;gap:10px;padding:4px}.gear{font-size:29px}.logo{display:none}.amg{font-size:10px}.centerrow{gap:9px}.centerrow .mini b{font-size:11px}.gauge.left{grid-column:1;grid-row:2}.gauge.right{grid-column:2;grid-row:2}.tiles{grid-template-columns:repeat(2,1fr)}.btn{flex:1 1 calc(33.3% - 7px);padding:9px 7px}.offroad{grid-template-columns:1fr 1fr}.top{margin-bottom:8px}.pill{font-size:8px}.statusline{font-size:7px}.title{font-size:9px}}
+:root{--green:#c8e5c9;--amber:#ff9d19;--red:#ff342d;--dim:#33413c;--glow:0 0 8px rgba(190,255,210,.28),0 0 22px rgba(190,255,210,.12)}
+*{box-sizing:border-box;user-select:none}
+html,body{margin:0;min-height:100%;background:#070909;color:#e9ece8;font-family:Arial,Helvetica,sans-serif}
+body{padding:clamp(8px,2vw,22px);background:radial-gradient(ellipse at 50% 25%,#202522 0,#0c100e 45%,#050606 100%)}
+.app{max-width:1200px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 12px;max-width:1050px}
+.brand{font-size:12px;letter-spacing:3px;color:#9eaaa1}
+.status{font-size:11px;letter-spacing:1.5px;color:#839087}
+.status b{color:#e7f0e8}
+.cluster-wrap{position:relative;max-width:1050px;margin:auto;padding:clamp(5px,1.6vw,18px);border-radius:22px;background:linear-gradient(145deg,#414744,#090b0a 15%,#171b19 55%,#030404 100%);box-shadow:0 22px 55px #000,inset 0 1px 2px #8c9690,inset 0 -5px 12px #000;border:1px solid #343b36}
+.cluster-wrap:before{content:"";position:absolute;inset:5px;border-radius:18px;border:1px solid rgba(255,255,255,.08);pointer-events:none}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.face{fill:url(#face)}
+.glass{fill:url(#glass);stroke:#5d655f;stroke-width:2}
+.dial{fill:#080b0a;stroke:#525b55;stroke-width:2}
+.dial-inner{fill:none;stroke:#202722;stroke-width:1.5}
+.tick{stroke:#d7dfd9;stroke-width:2}
+.tick.minor{stroke:#89948c;stroke-width:1}
+.num{fill:#e0e5df;font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:middle}
+.unit{fill:#d5ddd6;font-size:8px;letter-spacing:1px;text-anchor:middle}
+.small-num{fill:#dce2dc;font-size:9px;text-anchor:middle}
+.needle{fill:#e9e6dc;stroke:#171b18;stroke-width:1.3;filter:url(#needleShadow)}
+.needle-cap{fill:#b9c0b8;stroke:#242a25;stroke-width:2}
+.warning{fill:#ff3a30;filter:url(#redGlow);opacity:0}
+.warning.on{opacity:1}
+.amber{fill:#ffad24;filter:url(#amberGlow);opacity:0}
+.amber.on{opacity:1}
+.green{fill:#9ee7a6;filter:url(#greenGlow);opacity:0}
+.green.on{opacity:1}
+.control-panel{max-width:1050px;margin:16px auto 0;padding:16px;border:1px solid #29312c;border-radius:15px;background:linear-gradient(145deg,#151a17,#090c0a);box-shadow:0 12px 30px #0008}
+.controls-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.controls-head h2{font-size:12px;letter-spacing:2px;font-weight:600;color:#c5cec7;margin:0}
+.ignition{border:1px solid #536056;background:#202822;color:#dce7dd;padding:10px 15px;border-radius:8px;font-weight:700;letter-spacing:1px;min-width:130px}
+.ignition.on{background:#3a2412;border-color:#a36b2c;color:#ffcf8b;box-shadow:0 0 16px #ff9d1925}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.control label{display:flex;justify-content:space-between;font-size:12px;color:#aeb9b1;margin-bottom:8px}
+.control output{color:#f0f4ef;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#b9c9bc;height:22px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{background:#202722;color:#dbe3dc;border:1px solid #465148;border-radius:7px;padding:9px 12px;font-size:11px;letter-spacing:.5px}
+.btn.active{background:#3c2915;border-color:#b17a31;color:#ffd18d}
+.note{font-size:10px;line-height:1.5;color:#68746b;text-align:center;margin:13px auto 0;max-width:900px}
+@media(max-width:620px){
+body{padding:7px}
+.top{margin-bottom:8px}
+.brand{font-size:10px;letter-spacing:1.8px}
+.status{font-size:9px}
+.cluster-wrap{padding:3px;border-radius:13px}
+.cluster-wrap:before{inset:3px;border-radius:11px}
+.control-panel{padding:12px;margin-top:10px}
+.grid{gap:10px 14px}
+.controls-head h2{font-size:10px}
+.ignition{padding:9px 10px;min-width:112px;font-size:11px}
+.btn{padding:9px;font-size:10px}
+}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="top"><div><div class="brand">MERCEDES-AMG</div><div class="sub">G 63 · W465 · 2027 DIGITAL COCKPIT STUDY</div></div><div class="pill">UNOFFICIAL INTERACTIVE SIMULATOR</div></header>
- <section class="cockpit">
-  <div class="bezel"><div class="screen" id="screen">
-   <div class="screenhead"><span><i class="dot"></i><span id="statusText">READY</span></span><span class="layoutname" id="layoutTitle">SUPERSPORT</span><span class="headright"><span id="clock">10:08</span><span id="temp">28°C</span></span></div>
-   <div class="mainview" id="mainView">
-    <div class="gauge left"><svg viewBox="0 0 300 190"><path d="M38 157 A112 112 0 1 1 262 157" fill="none" stroke="#26313a" stroke-width="10" stroke-linecap="round"/><path id="speedArc" d="" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/><g id="speedTicks"></g><line id="speedNeedle" class="needle" x1="150" y1="150" x2="150" y2="54"/><circle class="hub" cx="150" cy="150" r="7"/><text id="speedValue" class="value" x="150" y="119" text-anchor="middle">0</text><text class="unit" x="150" y="137" text-anchor="middle">km/h</text><text class="label" x="150" y="177" text-anchor="middle">SPEED</text></svg></div>
-    <div class="center"><div class="logo">DRIVER DISPLAY</div><div class="amg">AMG</div><div class="gear" id="gear">P</div><div class="gearlabel">TRANSMISSION</div><div class="centerrow"><div class="mini"><b id="fuelText">78%</b><span>FUEL</span><div class="bar"><i id="fuelBar"></i></div></div><div class="mini"><b id="coolantText">90°C</b><span>COOLANT</span><div class="bar"><i id="coolantBar"></i></div></div></div></div>
-    <div class="gauge right"><svg viewBox="0 0 300 190"><path d="M38 157 A112 112 0 1 1 262 157" fill="none" stroke="#26313a" stroke-width="10" stroke-linecap="round"/><path id="rpmArc" d="" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/><g id="rpmTicks"></g><line id="rpmNeedle" class="needle" x1="150" y1="150" x2="150" y2="54"/><circle class="hub" cx="150" cy="150" r="7"/><text id="rpmValue" class="value" x="150" y="119" text-anchor="middle">0.8</text><text class="unit" x="150" y="137" text-anchor="middle">x1000 RPM</text><text class="label" x="150" y="177" text-anchor="middle">ENGINE SPEED</text></svg></div>
-   </div>
-   <div class="map" id="mapView"><svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice"><rect width="800" height="340" fill="#142124"/><g fill="none" stroke="#56686a" stroke-width="18"><path d="M-40 275 160 185 300 215 455 90 620 130 850 20M-20 45 150 95 300 35 470 145 650 205 840 160M90 380 220 240 330 260 455 190 590 260 760 330"/></g><g fill="none" stroke="#c5a35d" stroke-width="5" stroke-dasharray="14 9"><path d="M-40 275 160 185 300 215 455 90 620 130 850 20"/></g><g fill="#aab9ac" opacity=".5"><rect x="45" y="15" width="90" height="35"/><rect x="190" y="18" width="60" height="28"/><rect x="560" y="15" width="80" height="30"/><rect x="30" y="300" width="110" height="28"/><rect x="650" y="280" width="100" height="35"/></g><circle cx="455" cy="90" r="12" fill="#e3bd70" stroke="#fff" stroke-width="3"/><path d="M455 90l-12 28h24z" fill="#e3bd70"/></svg><div class="maptag" style="top:10px;left:12px">MB NAVIGATION · MAP PREVIEW</div><div class="maptag" style="bottom:10px;left:12px">ROUTE · 2.4 km · 12 min</div><div class="maptag" style="bottom:10px;right:12px">N ↑ · GPS DEMO</div></div>
-   <div class="offroad" id="offroadView"><div class="offtile"><small>COMPASS / DIRECTION</small><div class="compass"></div><b id="heading">NE · 045°</b></div><div class="offtile"><small>STEERING ANGLE</small><div class="big" id="steerAngle">0°</div><input id="steerRange" type="range" min="-90" max="90" value="0"></div><div class="offtile"><small>INCLINE / PITCH</small><div class="big" id="pitch">+4.0°</div><b>ROLL <span id="roll">1.0°</span></b></div><div class="offtile"><small>ELEVATION</small><div class="big" id="elevation">420 m</div><b>TORQUE <span id="torque">850 Nm</span></b></div></div>
-   <div class="assistance" id="assistView"><div class="assistbox"><small>DRIVING ASSISTANCE</small><div class="assisticon">◉</div><b>DISTRONIC</b><p>Distance control · Demo state</p></div><div class="assistbox"><small>LANE ASSISTANCE</small><div class="assisticon">↔</div><b>ACTIVE LANE KEEPING</b><p>Lane visualization · Demo state</p></div></div>
-   <div class="transparent" id="transparentView"><div class="roadbeam"></div><div class="vehicle"></div><b style="color:var(--gold);font-size:10px;letter-spacing:2px">TRANSPARENT BONNET · CAMERA CONCEPT</b><small style="color:#9aa7b2">Illustrative front-underbody view</small></div>
-   <div class="warningrow"><span id="leftArrow"></span><span id="warningText"></span><span id="rightArrow"></span></div>
-   <div class="statusline"><span id="driveModeText">DYNAMIC SELECT · COMFORT</span><span id="rangeText">RANGE 420 km</span><span id="odoText">ODO 12,840 km</span></div>
-  </div></div>
-  <div class="tiles" id="liveTiles"><div class="tile"><small>POWER OUTPUT</small><strong id="powerTile">0 kW</strong><em>AMG V8 · simulated</em></div><div class="tile"><small>TORQUE</small><strong id="torqueTile">0 Nm</strong><em>Peak reference 850 Nm*</em></div><div class="tile"><small>BOOST PRESSURE</small><strong id="boostTile">0.0 bar</strong><em>Illustrative</em></div><div class="tile"><small>OIL TEMPERATURE</small><strong id="oilTile">94°C</strong><em>Engine oil · demo</em></div></div>
- </section>
- <div class="panel"><div class="title">DRIVER DISPLAY STYLE</div><div class="row" id="layoutButtons">
-  <button class="btn" data-layout="Supersport">SUPERSPORT<small>AMG performance</small></button><button class="btn" data-layout="Sport">SPORT<small>Performance data</small></button><button class="btn" data-layout="Classic">CLASSIC<small>Traditional dials</small></button><button class="btn" data-layout="Understated">UNDERSTATED<small>Minimal display</small></button><button class="btn" data-layout="Navigation">FULL-SCREEN MAP<small>Navigation view</small></button><button class="btn" data-layout="Assistance">ASSISTANCE<small>Driver support</small></button><button class="btn" data-layout="Off-road">OFF-ROAD COCKPIT<small>Terrain data</small></button><button class="btn" data-layout="Track Pace">TRACK PACE<small>AMG track data</small></button><button class="btn" data-layout="Transparent Hood">TRANSPARENT BONNET<small>Front camera concept</small></button><button class="btn" data-layout="Service">SERVICE<small>Vehicle status</small></button>
- </div><div class="note">Display labels and availability vary by market, equipment and software. This is a visual simulator, not an exact copy of the proprietary MBUX interface.</div></div>
- <div class="panel"><div class="title">DYNAMIC SELECT · DRIVE PROGRAMS</div><div class="row" id="modeButtons"><button class="btn" data-mode="Comfort">COMFORT</button><button class="btn" data-mode="Sport">SPORT</button><button class="btn" data-mode="Sport+">SPORT+</button><button class="btn" data-mode="Individual">INDIVIDUAL</button><button class="btn" data-mode="Slippery">SLIPPERY</button><button class="btn" data-mode="Sand">SAND</button><button class="btn" data-mode="Trail">TRAIL</button><button class="btn" data-mode="Rock">ROCK</button></div><div class="note">Exact drive-program availability depends on market and optional equipment. Off-road programs are shown as selectable demo states.</div></div>
- <div class="panel"><div class="title">AMG PERFORMANCE DISPLAY</div><div class="grid2"><div class="tile"><small>ENGINE</small><strong>4.0L V8 BITURBO + 48V ISG*</strong></div><div class="tile"><small>TRANSMISSION</small><strong>AMG SPEEDSHIFT TCT 9G</strong></div><div class="tile"><small>POWER REFERENCE</small><strong>577 hp / 430 kW*</strong></div><div class="tile"><small>TORQUE REFERENCE</small><strong>850 Nm / 627 lb-ft*</strong></div></div><div class="row" style="margin-top:9px"><button class="btn active" data-dynamics="Basic">AMG DYNAMICS · BASIC</button><button class="btn" data-dynamics="Advanced">ADVANCED</button><button class="btn" data-dynamics="Pro">PRO</button><button class="btn" data-dynamics="Slide">SLIDE · OFF-ROAD DEMO</button><button class="btn" data-dynamics="Traction">TRACTION · OFF-ROAD DEMO</button></div><div class="note">*US-market published 2027 reference figures: 577 hp and 627 lb-ft. Regional outputs and equipment can differ.</div></div>
- <div class="panel"><div class="title">OFF-ROAD SYSTEMS & TERRAIN DATA</div><div class="row"><button class="btn" id="lowRange">LOW RANGE · OFF</button><button class="btn" id="centerLock">CENTER LOCK · OFF</button><button class="btn" id="rearLock">REAR LOCK · OFF</button><button class="btn" id="frontLock">FRONT LOCK · OFF</button><button class="btn" id="routeRecord">ROUTE RECORD · OFF</button><button class="btn" id="gmode">G-MODE · OFF</button><button class="btn" id="hoodBtn">TRANSPARENT BONNET</button></div><div class="grid2" style="margin-top:9px"><div class="tile"><small>FRONT TYRE PRESSURE</small><strong id="frontTyres">2.2 bar</strong></div><div class="tile"><small>REAR TYRE PRESSURE</small><strong id="rearTyres">2.3 bar</strong></div><div class="tile"><small>AMBIENT TEMPERATURE</small><strong id="ambient">28°C</strong></div><div class="tile"><small>TRANSFER CASE</small><strong id="transfer">HIGH RANGE</strong></div></div><div class="note">Differential-lock buttons here are demonstrations only. Never engage locks or low range in a real vehicle based on this page; follow the vehicle operator's manual.</div></div>
- <div class="panel"><div class="title">SIMULATED DRIVING CONTROLS</div><div class="row"><button class="btn active" id="engineBtn">START ENGINE</button><button class="btn" id="gearP">P</button><button class="btn" id="gearR">R</button><button class="btn" id="gearN">N</button><button class="btn" id="gearD">D</button><button class="btn" id="leftSignal">LEFT INDICATOR</button><button class="btn" id="rightSignal">RIGHT INDICATOR</button><button class="btn" id="hazard">HAZARD</button><button class="btn" id="esp">ESP ON</button><button class="btn" id="resetTrip">RESET TRIP</button></div><div class="grid2" style="margin-top:10px"><label class="field">ACCELERATOR · PRESS & HOLD<input id="throttle" type="range" min="0" max="100" value="0"></label><label class="field">BRAKE · PRESS & HOLD<input id="brake" type="range" min="0" max="100" value="0"></label></div><div class="note">Use the accelerator slider to raise simulated speed and RPM. This does not control a real car.</div></div>
- <div class="panel"><div class="title">AMG STEERING WHEEL · DISPLAY SHORTCUTS</div><div class="row"><button class="btn" id="wheelView">VIEW · NEXT SCREEN</button><button class="btn" id="wheelMenu">MENU · DISPLAY MENU</button><button class="btn" id="wheelBack">BACK · CLASSIC</button><button class="btn" id="wheelOk">OK · CONFIRM</button></div><div class="note">Shortcut behavior is an illustrative control concept. Physical controls and assignments may differ by steering-wheel version.</div></div>
- <div class="panel"><div class="title">VEHICLE SETTINGS & PERSONALIZATION</div><div class="grid2">
-  <label class="field">SOUND CHARACTERISTIC<select id="sound"><option>Balanced</option><option>Powerful</option></select></label>
-  <label class="field">SUSPENSION<select id="suspension"><option>Comfort</option><option>Sport</option><option>Sport+</option></select></label>
-  <label class="field">STEERING<select id="steering"><option>Comfort</option><option>Sport</option></select></label>
-  <label class="field">TRANSMISSION<select id="transmission"><option>Automatic</option><option>Manual demo</option></select></label>
-  <label class="field">UNITS<select id="units"><option>km/h · °C · bar</option><option>mph · °F · psi</option></select></label>
-  <label class="field">DISPLAY THEME<select id="theme"><option>AMG Dark</option><option>Warm Gold</option><option>Ice Blue</option><option>Redline</option></select></label>
- </div><div class="grid2" style="margin-top:10px"><label class="field">DISPLAY BRIGHTNESS<input id="brightness" type="range" min="30" max="100" value="100"></label><label class="field">FUEL LEVEL<input id="fuel" type="range" min="0" max="100" value="78"></label></div></div>
- <div class="panel"><div class="title">TRIP COMPUTER & SERVICE</div><div class="grid2"><div class="tile"><small>TRIP DISTANCE</small><strong id="trip">0.0 km</strong></div><div class="tile"><small>DRIVE TIME</small><strong id="tripTime">00:00</strong></div><div class="tile"><small>AVERAGE SPEED</small><strong id="avgSpeed">0 km/h</strong></div><div class="tile"><small>AVERAGE CONSUMPTION</small><strong id="consumption">— L/100km</strong></div><div class="tile"><small>ENGINE OIL</small><strong id="oilTemp">94°C</strong></div><div class="tile"><small>TRANSMISSION OIL</small><strong id="transOil">76°C</strong></div></div></div>
- <div class="panel"><div class="title">WARNING / TELLTALE DEMONSTRATION</div><div class="row" id="lamps"><button class="btn" data-lamp="seatbelt">SEAT BELT</button><button class="btn" data-lamp="abs">ABS</button><button class="btn" data-lamp="engine">ENGINE</button><button class="btn" data-lamp="oil">OIL PRESSURE</button><button class="btn" data-lamp="battery">BATTERY</button><button class="btn" data-lamp="tyre">TYRE PRESSURE</button><button class="btn" data-lamp="coolant">COOLANT</button><button class="btn" data-lamp="airbag">AIRBAG</button></div><div class="note">These lamps are visual examples only. They do not reproduce every Mercedes warning or diagnose a vehicle.</div></div>
- <div class="panel"><div class="title">SIMULATOR INFORMATION</div><button class="btn" id="helpBtn">OPEN TECHNICAL NOTES & SOURCES</button><div class="note">No connection to vehicle CAN bus, GPS, cameras, sensors or MBUX. Engine sound, map, readings, alerts and vehicle behavior are generated for demonstration.</div></div>
- <div class="foot">NOT AN OFFICIAL MERCEDES-BENZ PRODUCT · W465-INSPIRED EDUCATIONAL SIMULATION</div>
+<header class="top">
+<div class="brand">TOYOTA · LAND CRUISER GX · 1998</div>
+<div class="status">INSTRUMENT SIMULATOR <b id="stateText">OFF</b></div>
+</header>
+<main>
+<div class="cluster-wrap">
+<svg id="cluster" viewBox="0 0 1000 475" role="img" aria-label="1998 Land Cruiser style analog instrument cluster">
+<defs>
+<radialGradient id="face"><stop stop-color="#252a27"/><stop offset=".7" stop-color="#101412"/><stop offset="1" stop-color="#050706"/></radialGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".09"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".025"/></linearGradient>
+<filter id="needleShadow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="redGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="amberGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="greenGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="5" y="5" width="990" height="465" rx="20" class="face" stroke="#59615b" stroke-width="3"/>
+<g id="speedDial">
+<circle cx="330" cy="222" r="174" class="dial"/>
+<circle cx="330" cy="222" r="158" class="dial-inner"/>
+<g id="speedTicks"></g><g id="speedNums"></g>
+<text x="330" y="294" class="unit">km/h</text>
+<path id="speedNeedle" class="needle" d="M330 222 L326 220 L328 87 L332 87 L334 220 Z"/>
+<circle cx="330" cy="222" r="10" class="needle-cap"/>
+<text x="330" y="337" class="small-num">ODO</text>
+<text id="odoText" x="330" y="353" class="small-num">248620</text>
+</g>
+<g id="tachDial">
+<circle cx="675" cy="222" r="174" class="dial"/>
+<circle cx="675" cy="222" r="158" class="dial-inner"/>
+<g id="rpmTicks"></g><g id="rpmNums"></g>
+<text x="675" y="294" class="unit">x1000 r/min</text>
+<path id="rpmNeedle" class="needle" d="M675 222 L671 220 L673 87 L677 87 L679 220 Z"/>
+<circle cx="675" cy="222" r="10" class="needle-cap"/>
+</g>
+<g>
+<circle cx="105" cy="145" r="49" class="dial"/>
+<g id="voltTicks"></g>
+<path id="voltNeedle" class="needle" d="M105 145 L103 143 L104 111 L106 111 L107 143Z"/>
+<circle cx="105" cy="145" r="5" class="needle-cap"/>
+<text x="105" y="183" class="unit">VOLT</text>
+<text x="105" y="116" class="small-num">18</text>
+<text x="77" y="148" class="small-num">8</text>
+<text x="133" y="148" class="small-num">16</text>
+</g>
+<g>
+<circle cx="105" cy="300" r="49" class="dial"/>
+<g id="fuelTicks"></g>
+<path id="fuelNeedle" class="needle" d="M105 300 L103 298 L104 267 L106 267 L107 298Z"/>
+<circle cx="105" cy="300" r="5" class="needle-cap"/>
+<text x="105" y="339" class="unit">FUEL</text>
+<text x="76" y="304" class="small-num">E</text>
+<text x="134" y="304" class="small-num">F</text>
+<text x="105" y="270" class="small-num">½</text>
+</g>
+<g>
+<circle cx="900" cy="145" r="49" class="dial"/>
+<g id="oilTicks"></g>
+<path id="oilNeedle" class="needle" d="M900 145 L898 143 L899 111 L901 111 L902 143Z"/>
+<circle cx="900" cy="145" r="5" class="needle-cap"/>
+<text x="900" y="183" class="unit">OIL</text>
+<text x="870" y="148" class="small-num">L</text>
+<text x="930" y="148" class="small-num">H</text>
+</g>
+<g>
+<circle cx="900" cy="300" r="49" class="dial"/>
+<g id="tempTicks"></g>
+<path id="tempNeedle" class="needle" d="M900 300 L898 298 L899 267 L901 267 L902 298Z"/>
+<circle cx="900" cy="300" r="5" class="needle-cap"/>
+<text x="900" y="339" class="unit">TEMP</text>
+<text x="870" y="304" class="small-num">C</text>
+<text x="930" y="304" class="small-num">H</text>
+</g>
+<g id="lamps" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">
+<g id="lamp-oil" class="warning"><circle cx="430" cy="414" r="11"/><text x="430" y="418" fill="#fff">!</text></g>
+<g id="lamp-battery" class="warning"><rect x="457" y="405" width="24" height="16" rx="2"/><text x="469" y="417" fill="#fff" font-size="10">＋−</text></g>
+<g id="lamp-brake" class="warning"><circle cx="505" cy="414" r="11" fill="none" stroke="#ff342d" stroke-width="3"/><text x="505" y="418" fill="#fff">!</text></g>
+<g id="lamp-check" class="amber"><path d="M530 408h20v13h-20z"/><text x="540" y="418" fill="#17110a" font-size="8">ENG</text></g>
+<g id="lamp-high" class="green"><path d="M570 407l13 7-13 7z"/><path d="M585 407v14" stroke="#9ee7a6" stroke-width="2"/></g>
+<g id="lamp-turn" class="green"><path d="M610 414l14-9v18z"/></g>
+<g id="lamp-seat" class="warning"><circle cx="652" cy="409" r="4"/><path d="M650 414l-4 10m4-10 8 3 4 7" stroke="#ff342d" stroke-width="3" fill="none"/></g>
+</g>
+<text x="500" y="450" class="unit" style="font-size:8px">TOYOTA</text>
+<path d="M20 20 Q500 -8 980 20" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="10"/>
+<rect x="6" y="6" width="988" height="463" rx="19" class="glass"/>
+</svg>
 </div>
-<div class="modal" id="modal"><div class="modalbox"><h3>TECHNICAL NOTES & REFERENCE</h3><p>This interactive page is a custom educational visualization inspired by the 2027 Mercedes-AMG G 63 W465. It is not Mercedes-Benz software, does not connect to a vehicle and does not reproduce proprietary MBUX graphics exactly.</p><p><b>2027 US-market published reference:</b> AMG 4.0-litre V8 biturbo with 48-volt integrated starter-generator, 577 hp, 627 lb-ft (about 850 Nm), 0–60 mph in 4.2 seconds, AMG SPEEDSHIFT TCT 9G transmission, 12.3-inch digital instrument cluster and 12.3-inch multimedia display. UAE/GCC specification may differ.</p><p><b>OFFROAD COCKPIT:</b> Mercedes describes information tiles including compass, elevation, steering angle, torque output, ambient temperature and tyre pressure, customizable on the dual digital displays. The GCC model page also describes the off-road animation and transparent bonnet view.</p><p><b>Display families:</b> Supersport, Sport, Classic, Understated, navigation and assistance concepts are represented. Exact menu availability, screen content and controls can vary with market, software and equipment.</p><p><b>Official references:</b><br><a style="color:#d7b56d" target="_blank" href="https://www.mbusa.com/en/vehicles/model/g-class/suv/g63w4">Mercedes-Benz USA · 2027 AMG G 63</a><br><a style="color:#d7b56d" target="_blank" href="https://www.mercedes-benz-mena.com/dubai/en/models/g-class-w465/">Mercedes-Benz MENA · G-Class W465</a><br><a style="color:#d7b56d" target="_blank" href="https://www.mercedes-benz.com.do/en/services/manuals/g-class-suv-2026-09-w465-mbux/driver-display-menus/supersport-menu/">W465 Operator's Manual · Supersport</a></p><button class="btn" id="closeModal">CLOSE</button></div></div>
+<section class="control-panel">
+<div class="controls-head">
+<h2>SIMULATION CONTROLS</h2>
+<button id="ignition" class="ignition">⏻ IGNITION OFF</button>
+</div>
+<div class="grid">
+<div class="control">
+<label for="speed">Vehicle speed <output id="speedOut">0 km/h</output></label>
+<input id="speed" type="range" min="0" max="200" value="0">
+</div>
+<div class="control">
+<label for="rpm">Engine RPM <output id="rpmOut">0 rpm</output></label>
+<input id="rpm" type="range" min="0" max="7000" value="0" step="50">
+</div>
+<div class="control">
+<label for="fuel">Fuel level <output id="fuelOut">¾</output></label>
+<input id="fuel" type="range" min="0" max="100" value="75">
+</div>
+<div class="control">
+<label for="temp">Coolant temperature <output id="tempOut">Normal</output></label>
+<input id="temp" type="range" min="0" max="100" value="55">
+</div>
+</div>
+<div class="buttons">
+<button class="btn" data-lamp="lamp-brake">Parking brake</button>
+<button class="btn" data-lamp="lamp-check">Check engine</button>
+<button class="btn" data-lamp="lamp-oil">Oil warning</button>
+<button class="btn" data-lamp="lamp-battery">Battery</button>
+<button class="btn" data-lamp="lamp-high">High beam</button>
+<button class="btn" data-lamp="lamp-turn">Turn signal</button>
+<button class="btn" data-lamp="lamp-seat">Seat belt</button>
+<button class="btn" id="test">Warning-light test</button>
+<button class="btn" id="reset">Reset gauges</button>
+</div>
+</section>
+<p class="note">Digital recreation for visual simulation only. Gauge layout and warning symbols are an approximation based on the supplied reference photo; exact factory configuration can vary by market and engine.</p>
+</main>
+</div>
 <script>
-const $=id=>document.getElementById(id);
-let speed=0,rpm=.8,engine=false,gear='P',mode='Comfort',layout='Supersport',fuel=78,trip=0,seconds=0,signal='',hazard=false,esp=true,route=false,low=false,locks={center:false,rear:false,front:false},gmode=false,dynamics='Basic',lampState={},last=Date.now(),wheelIndex=0;
-const layouts=['Supersport','Sport','Classic','Understated','Navigation','Assistance','Off-road','Track Pace','Transparent Hood','Service'];
-function polar(cx,cy,r,a){let t=(a-180)*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]}
-function ticks(id,max,step){let g=$(id);g.innerHTML='';for(let n=0;n<=max;n+=step){let a=n/max*270-135,[x1,y1]=polar(150,150,105,a),[x2,y2]=polar(150,150,n% (step*2)===0?91:97,a);let l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',n% (step*2)===0?'major':'tick');g.appendChild(l);if(n%(step*2)===0){let [tx,ty]=polar(150,150,78,a),t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',tx);t.setAttribute('y',ty+3);t.setAttribute('text-anchor','middle');t.setAttribute('fill','#9aa7b2');t.setAttribute('font-size','9');t.textContent=n;g.appendChild(t)}}}
-ticks('speedTicks',260,20);ticks('rpmTicks',8,1);
-function needle(id,val,max){let a=Math.max(0,Math.min(1,val/max))*270-135;$(id).setAttribute('transform',`rotate(${a} 150 150)`)}
-function arc(id,val,max){let end=Math.max(0,Math.min(1,val/max))*270-135,[x,y]=polar(150,150,112,end);let d=`M ${polar(150,150,112,-135).join(' ')} A 112 112 0 ${end+135>180?1:0} 1 ${x} ${y}`;$(id).setAttribute('d',d)}
-function setLayout(v){layout=v;$('layoutTitle').textContent=v.toUpperCase();document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('active',b.dataset.layout===v));$('mainView').style.display=['Navigation','Assistance','Off-road','Transparent Hood'].includes(v)?'none':'grid';$('mapView').style.display=v==='Navigation'?'block':'none';$('offroadView').style.display=v==='Off-road'?'grid':'none';$('assistView').style.display=v==='Assistance'?'grid':'none';$('transparentView').style.display=v==='Transparent Hood'?'flex':'none';$('liveTiles').style.display=v==='Understated'||v==='Classic'?'none':'grid';$('statusText').textContent=v==='Off-road'?'TERRAIN DATA':engine?'ENGINE RUNNING':'READY';}
-function setMode(v){mode=v;$('driveModeText').textContent='DYNAMIC SELECT · '+v.toUpperCase();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===v));if(['Sand','Trail','Rock'].includes(v))setLayout('Off-road');}
-function update(){let now=Date.now(),dt=Math.min(.1,(now-last)/1000);last=now;let throttle=+$('throttle').value/100,brake=+$('brake').value/100;if(engine&&gear==='D'&&brake<.2){let target=throttle*(mode==='Sport+'?240:mode==='Sport'?210:160);speed+=(target-speed)*Math.min(1,dt*1.6)}else if(engine&&gear==='R'&&brake<.2){let target=throttle*35;speed+=(target-speed)*Math.min(1,dt*1.5)}else speed=Math.max(0,speed-dt*(brake?brake*100:gear==='P'?100:4));rpm=engine?Math.max(.75,Math.min(7.2,.8+throttle*5.8+(speed/260)*1.1)):0;let power=Math.round((throttle*430)*(rpm/7.2)),torque=Math.round(Math.min(850,throttle*850*(rpm<2?rpm/2:1)));let boost=(throttle*1.5).toFixed(1);$('speedValue').textContent=Math.round(speed);$('rpmValue').textContent=rpm.toFixed(1);needle('speedNeedle',speed,260);needle('rpmNeedle',rpm,8);arc('speedArc',speed,260);arc('rpmArc',rpm,8);$('gear').textContent=gear;$('powerTile').textContent=power+' kW';$('torqueTile').textContent=torque+' Nm';$('boostTile').textContent=boost+' bar';$('torque').textContent=torque+' Nm';$('fuelText').textContent=Math.round(fuel)+'%';$('fuelBar').style.width=fuel+'%';$('coolantText').textContent=(engine?90+Math.round(throttle*8):25)+'°C';$('coolantBar').style.width=(engine?65+throttle*10:15)+'%';$('oilTile').textContent=(engine?94+Math.round(throttle*6):25)+'°C';$('oilTemp').textContent=$('oilTile').textContent;$('transOil').textContent=(engine?76+Math.round(throttle*7):25)+'°C';$('trip').textContent=trip.toFixed(1)+' km';$('avgSpeed').textContent=(seconds?Math.round(trip/(seconds/3600)):0)+' km/h';$('tripTime').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0');$('consumption').textContent=engine?(12+throttle*17).toFixed(1)+' L/100km':'— L/100km';$('odoText').textContent='ODO 12,840 km';$('rangeText').textContent='RANGE '+Math.round(fuel*5.4)+' km';if(engine&&speed>1){trip+=speed*dt/3600;seconds+=dt;fuel=Math.max(0,fuel-throttle*dt*.002)}$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('leftArrow').textContent=(signal==='left'||hazard)?'◀': ''; $('rightArrow').textContent=(signal==='right'||hazard)?'▶':'';$('warningText').textContent=hazard?'HAZARD':signal?'INDICATOR':'';$('warningText').className=hazard||signal?'warn':'';requestAnimationFrame(update)}
-function toggleButton(id,on,off){let b=$(id);b.classList.toggle('active',on);b.textContent=on?off:on?off:off}
-document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>setLayout(b.dataset.layout));document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-document.querySelectorAll('[data-dynamics]').forEach(b=>b.onclick=()=>{dynamics=b.dataset.dynamics;document.querySelectorAll('[data-dynamics]').forEach(x=>x.classList.toggle('active',x===b))});
-$('engineBtn').onclick=()=>{engine=!engine;$('engineBtn').textContent=engine?'STOP ENGINE':'START ENGINE';$('engineBtn').classList.toggle('active',engine);$('statusText').textContent=engine?'ENGINE RUNNING':'ENGINE OFF';if(!engine){speed=0;rpm=0;gear='P'}};
-['P','R','N','D'].forEach(g=>$('gear'+g).onclick=()=>{gear=g;document.querySelectorAll('#gearP,#gearR,#gearN,#gearD').forEach(b=>b.classList.toggle('active',b.id==='gear'+g))});
-$('leftSignal').onclick=()=>{signal=signal==='left'?'':'left';hazard=false};$('rightSignal').onclick=()=>{signal=signal==='right'?'':'right';hazard=false};$('hazard').onclick=()=>{hazard=!hazard;signal='';$('hazard').classList.toggle('active',hazard)};$('esp').onclick=()=>{esp=!esp;$('esp').textContent='ESP '+(esp?'ON':'OFF');$('esp').classList.toggle('active',esp)};
-$('resetTrip').onclick=()=>{trip=0;seconds=0};$('fuel').oninput=e=>fuel=+e.target.value;
-$('steerRange').oninput=e=>$('steerAngle').textContent=e.target.value+'°';
-$('lowRange').onclick=()=>{low=!low;$('lowRange').textContent='LOW RANGE · '+(low?'ON':'OFF');$('lowRange').classList.toggle('active',low);$('transfer').textContent=low?'LOW RANGE':'HIGH RANGE'};
-[['centerLock','center'],['rearLock','rear'],['frontLock','front']].forEach(([id,key])=>$(id).onclick=()=>{locks[key]=!locks[key];$(id).textContent=key.toUpperCase()+' LOCK · '+(locks[key]?'ON':'OFF');$(id).classList.toggle('active',locks[key])});
-$('routeRecord').onclick=()=>{route=!route;$('routeRecord').textContent='ROUTE RECORD · '+(route?'ON':'OFF');$('routeRecord').classList.toggle('active',route)};
-$('gmode').onclick=()=>{gmode=!gmode;$('gmode').textContent='G-MODE · '+(gmode?'ON':'OFF');$('gmode').classList.toggle('active',gmode)};
-$('hoodBtn').onclick=()=>setLayout('Transparent Hood');
-$('wheelView').onclick=()=>{wheelIndex=(wheelIndex+1)%layouts.length;setLayout(layouts[wheelIndex])};$('wheelMenu').onclick=()=>$('layoutButtons').scrollIntoView({behavior:'smooth',block:'center'});$('wheelBack').onclick=()=>{wheelIndex=0;setLayout('Classic')};$('wheelOk').onclick=()=>{};
-$('theme').onchange=e=>{let c={'AMG Dark':'#d7b56d','Warm Gold':'#e6bd67','Ice Blue':'#7db5d9','Redline':'#e45b55'}[e.target.value];document.documentElement.style.setProperty('--gold',c)};
-$('brightness').oninput=e=>$('screen').style.filter=`brightness(${e.target.value/100})`;
-$('units').onchange=e=>{let mph=e.target.value.startsWith('mph');document.querySelectorAll('.unit').forEach(x=>x.textContent=mph?'mph':'km/h')};
-document.querySelectorAll('[data-lamp]').forEach(b=>b.onclick=()=>{let k=b.dataset.lamp;lampState[k]=!lampState[k];b.classList.toggle('red',lampState[k]);b.classList.toggle('active',lampState[k]);$('warningText').textContent=lampState[k]?k.toUpperCase()+' WARNING · DEMO':''});
-$('sound').onchange=e=>{};$('suspension').onchange=e=>{};$('steering').onchange=e=>{};$('transmission').onchange=e=>{};
-$('helpBtn').onclick=()=>$('modal').style.display='flex';$('closeModal').onclick=()=>$('modal').style.display='none';$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').style.display='none'};
-function bindHold(id){let el=$(id);el.addEventListener('input',()=>{});el.addEventListener('touchend',()=>{el.value=0},{passive:true})}bindHold('throttle');bindHold('brake');
-setLayout('Supersport');setMode('Comfort');update();
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function polar(cx,cy,r,a){
+let t=(a-90)*Math.PI/180;
+return [cx+r*Math.cos(t),cy+r*Math.sin(t)];
+}
+function makeDial(groupId,cx,cy,r,min,max,steps,start,end,labels){
+const g=$(groupId);
+for(let i=0;i<=steps;i++){
+let v=min+(max-min)*i/steps;
+let a=start+(end-start)*i/steps;
+let p1=polar(cx,cy,r-2,a);
+let p2=polar(cx,cy,r-(i%2===0?11:6),a);
+let l=document.createElementNS(NS,'line');
+l.setAttribute('x1',p1[0]);
+l.setAttribute('y1',p1[1]);
+l.setAttribute('x2',p2[0]);
+l.setAttribute('y2',p2[1]);
+l.setAttribute('class',i%2===0?'tick':'tick minor');
+g.appendChild(l);
+if(labels&&i%2===0){
+let p=polar(cx,cy,r-27,a);
+let t=document.createElementNS(NS,'text');
+t.setAttribute('x',p[0]);
+t.setAttribute('y',p[1]);
+t.setAttribute('class','num');
+t.textContent=labels[i/2]??'';
+g.appendChild(t);
+}
+}
+}
+makeDial('speedTicks',330,222,151,0,200,40,-135,135);
+const speedLabels=[];
+for(let i=0;i<=20;i++)speedLabels.push(i*10);
+makeDial('speedNums',330,222,151,0,200,20,-135,135,speedLabels);
+makeDial('rpmTicks',675,222,151,0,7,35,-135,135);
+makeDial('rpmNums',675,222,151,0,7,7,-135,135,['0','1','2','3','4','5','6','7']);
+function smallTicks(id,cx,cy,r){
+const g=$(id);
+for(let i=0;i<=4;i++){
+let a=-125+i*62.5;
+let p=polar(cx,cy,r-1,a);
+let q=polar(cx,cy,r-8,a);
+let l=document.createElementNS(NS,'line');
+l.setAttribute('x1',p[0]);
+l.setAttribute('y1',p[1]);
+l.setAttribute('x2',q[0]);
+l.setAttribute('y2',q[1]);
+l.setAttribute('class','tick');
+g.appendChild(l);
+}
+}
+smallTicks('voltTicks',105,145,43);
+smallTicks('fuelTicks',105,300,43);
+smallTicks('oilTicks',900,145,43);
+smallTicks('tempTicks',900,300,43);
+const state={
+on:false,
+speed:0,
+rpm:0,
+fuel:75,
+temp:55,
+lamps:new Set()
+};
+function needle(id,cx,cy,value,max,start=-135,end=135){
+let a=start+(end-start)*Math.max(0,Math.min(max,value))/max;
+$(id).setAttribute('transform',`rotate(${a} ${cx} ${cy})`);
+}
+function render(){
+needle('speedNeedle',330,222,state.speed,200);
+needle('rpmNeedle',675,222,state.rpm,7000);
+needle('fuelNeedle',105,300,state.fuel,100,-125,125);
+needle('tempNeedle',900,300,state.temp,100,-125,125);
+needle('voltNeedle',105,145,state.on?13.8:0,18,-125,125);
+needle('oilNeedle',900,145,state.on?55:0,100,-125,125);
+$('speedOut').textContent=state.speed+' km/h';
+$('rpmOut').textContent=state.rpm+' rpm';
+$('fuelOut').textContent=state.fuel+'%';
+$('tempOut').textContent=state.temp<35?'Cold':state.temp<75?'Normal':state.temp<90?'Hot':'Overheat';
+['speed','rpm','fuel','temp'].forEach(k=>$(k).value=state[k]);
+$('stateText').textContent=state.on?'ON':'OFF';
+$('ignition').textContent=state.on?'⏻ IGNITION ON':'⏻ IGNITION OFF';
+$('ignition').classList.toggle('on',state.on);
+document.querySelectorAll('#lamps g').forEach(g=>
+g.classList.toggle('on',
+state.lamps.has(g.id)||
+(state.on&&['lamp-oil','lamp-battery','lamp-check'].includes(g.id)&&!state.started)
+));
+document.querySelectorAll('[data-lamp]').forEach(b=>
+b.classList.toggle('active',state.lamps.has(b.dataset.lamp))
+);
+}
+['speed','rpm','fuel','temp'].forEach(k=>
+$(k).addEventListener('input',e=>{
+state[k]=+e.target.value;
+render();
+})
+);
+$('ignition').onclick=()=>{
+state.on=!state.on;
+if(!state.on){
+state.rpm=0;
+state.started=false;
+}else{
+state.started=false;
+setTimeout(()=>{
+if(state.on){
+state.started=true;
+if(state.rpm===0)state.rpm=800;
+render();
+}
+},1200);
+}
+render();
+};
+document.querySelectorAll('[data-lamp]').forEach(b=>
+b.onclick=()=>{
+let id=b.dataset.lamp;
+state.lamps.has(id)?state.lamps.delete(id):state.lamps.add(id);
+render();
+}
+);
+$('test').onclick=()=>{
+const ids=['lamp-oil','lamp-battery','lamp-brake','lamp-check','lamp-high','lamp-turn','lamp-seat'];
+ids.forEach(id=>state.lamps.add(id));
+render();
+setTimeout(()=>{
+ids.forEach(id=>state.lamps.delete(id));
+render();
+},2500);
+};
+$('reset').onclick=()=>{
+state.speed=0;
+state.rpm=state.on?800:0;
+state.fuel=75;
+state.temp=55;
+state.lamps.clear();
+render();
+};
+render();
 </script>
-</body></html>'''
-
-out = Path("/mnt/data/2027_Mercedes_AMG_G63_W465_Ultimate_Cluster_Simulator.html")
-out.write_text(html, encoding="utf-8")
-print(f"تم إنشاء الملف: {out}")
-print(f"الحجم: {out.stat().st_size:,} bytes")
+</body>
+</html>
