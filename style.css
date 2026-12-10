@@ -1,0 +1,220 @@
+/* =================================
+   LAND CRUISER GX 1998
+   ORIGINAL CLUSTER STYLE
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background: #050606;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center,
+        #252a27 0%,
+        #101412 45%,
+        #030404 100%);
+    color: #e1e5df;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 15px;
+}
+
+/* MAIN */
+
+#app {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10px;
+    color: #aeb8b0;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* CLUSTER FRAME */
+
+#dashboard-container {
+    width: 100%;
+    padding: 12px;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        #68706a,
+        #171b18 20%,
+        #030404 80%,
+        #555d57
+    );
+
+    border: 1px solid #59615b;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.9),
+        inset 0 2px 4px rgba(255,255,255,.15),
+        inset 0 -5px 10px #000;
+}
+
+/* SVG DASHBOARD */
+
+#dashboard {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    background: #080a09;
+    border-radius: 10px;
+}
+
+/* CONTROLS */
+
+#controls {
+    margin-top: 20px;
+    padding: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #1b211d,
+        #090c0a
+    );
+
+    border: 1px solid #39423b;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 35px #000;
+}
+
+/* IGNITION */
+
+#ignition {
+    width: 100%;
+    padding: 15px;
+
+    margin-bottom: 22px;
+
+    background: linear-gradient(
+        145deg,
+        #303a32,
+        #141a16
+    );
+
+    border: 1px solid #69756b;
+    border-radius: 8px;
+
+    color: #e8eee8;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* CONTROL SLIDERS */
+
+.control {
+    margin-bottom: 20px;
+}
+
+.control label {
+    display: block;
+
+    color: #bdc7be;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+}
+
+.control input {
+    width: 100%;
+    height: 6px;
+
+    appearance: none;
+
+    background: #343c36;
+    border-radius: 10px;
+
+    outline: none;
+}
+
+.control input::-webkit-slider-thumb {
+    appearance: none;
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 50%;
+
+    background: #d4ddd4;
+    border: 3px solid #626e64;
+
+    box-shadow: 0 0 10px #a9b9aa55;
+}
+
+/* BUTTON ACTIVE */
+
+button {
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 7px;
+    }
+
+    .header {
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 12px 4px;
+    }
+
+    #dashboard-container {
+        padding: 5px;
+        border-radius: 10px;
+    }
+
+    #controls {
+        padding: 13px;
+        margin-top: 12px;
+    }
+
+    #ignition {
+        padding: 13px;
+        font-size: 12px;
+    }
+}
+
+/* DESKTOP */
+
+@media screen and (min-width: 900px) {
+
+    #dashboard-container {
+        padding: 18px;
+    }
+
+    #controls {
+        padding: 25px;
+    }
+
+}
