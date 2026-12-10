@@ -1,268 +1,230 @@
-/* ==========================================
-   TOYOTA LAND CRUISER GX 1998
-   ANALOG INSTRUMENT CLUSTER
-========================================== */
-const SVG = "http://www.w3.org/2000/svg";
-function createSVG(parent, tag, attributes = {}, text = "") {
-    const element = document.createElementNS(SVG, tag);
-    Object.entries(attributes).forEach(([key, value]) => {
-        element.setAttribute(key, value);
+/* TOYOTA LAND CRUISER GX 1998
+   FZJ80 - 1FZ-FE PETROL
+   GCC - LEFT HAND DRIVE - MANUAL
+*/
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgElement(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+
+    Object.entries(attrs).forEach(([key, value]) => {
+        el.setAttribute(key, value);
     });
-    if (text !== "") element.textContent = text;
-    parent.appendChild(element);
-    return element;
+
+    return el;
 }
+
 function polar(cx, cy, radius, angle) {
-    const radians = (angle - 90) * Math.PI / 180;
+    const rad = (angle - 90) * Math.PI / 180;
+
     return {
-        x: cx + radius * Math.cos(radians),
-        y: cy + radius * Math.sin(radians)
+        x: cx + radius * Math.cos(rad),
+        y: cy + radius * Math.sin(rad)
     };
 }
-/* ==========================================
-   MAIN DIAL GENERATOR
-========================================== */
-function createMainDial(config) {
-    const {
-        id, cx, cy, radius,
-        max, step, labelStep, unit
-    } = config;
-    const group = document.getElementById(id);
-    createSVG(group, "circle", {
-        cx, cy, r: radius,
-        class: "dial"
+
+function addText(group, text, x, y, size, className = "") {
+    const el = svgElement("text", {
+        x,
+        y,
+        "text-anchor": "middle",
+        "dominant-baseline": "middle",
+        class: className,
+        "font-size": size
     });
-    createSVG(group, "circle", {
-        cx, cy, r: radius - 12,
-        fill: "none",
-        stroke: "#222824",
-        "stroke-width": 1
-    });
-    const count = Math.round(max / step);
-    for (let i = 0; i <= count; i++) {
-        const value = i * step;
-        const angle = -135 + (270 * value / max);
-        const major = Math.abs(value / labelStep - Math.round(value / labelStep)) < 0.001;
-        const outer = polar(cx, cy, radius - 5, angle);
-        const inner = polar(
-            cx, cy,
-            radius - (major ? 17 : 10),
-            angle
-        );
-        createSVG(group, "line", {
-            x1: outer.x,
-            y1: outer.y,
-            x2: inner.x,
-            y2: inner.y,
-            class: major ? "tick" : "tick minor"
-        });
-        if (major) {
-            const p = polar(cx, cy, radius - 31, angle);
-            createSVG(group, "text", {
-                x: p.x,
-                y: p.y,
-                class: "dialnum"
-            }, String(value));
-        }
-    }
-    createSVG(group, "text", {
-        x: cx,
-        y: cy + 49,
-        class: "unit"
-    }, unit);
-    createSVG(group, "line", {
-        id: id + "Needle",
-        x1: cx,
-        y1: cy + 7,
-        x2: cx,
-        y2: cy - radius + 35,
-        class: "needle"
-    });
-    createSVG(group, "circle", {
-        cx, cy, r: 7,
-        class: "hub"
-    });
+
+    el.textContent = text;
+    group.appendChild(el);
+
+    return el;
 }
-/* ==========================================
-   SPEEDOMETER
-   0 - 200 KM/H
-========================================== */
-createMainDial({
-    id: "speed",
-    cx: 290,
-    cy: 166,
-    radius: 132,
-    max: 200,
-    step: 5,
-    labelStep: 10,
-    unit: "km/h"
-});
-/* ==========================================
-   TACHOMETER
-   0 - 7000 RPM
-========================================== */
-createMainDial({
-    id: "tach",
-    cx: 610,
-    cy: 166,
-    radius: 132,
-    max: 7,
-    step: 0.2,
-    labelStep: 1,
-    unit: "x1000 r/min"
-});
-/* ==========================================
-   SMALL GAUGES
-========================================== */
-function createSmallGauge(config) {
-    const {
-        parent,
-        id,
+
+function createDial({
+    groupId,
+    cx,
+    cy,
+    radius,
+    max,
+    step,
+    labelStep,
+    unit,
+    needleId,
+    small = false
+}) {
+    const group = document.getElementById(groupId);
+
+    if (!group) return;
+
+    group.innerHTML = "";
+
+    group.appendChild(svgElement("circle", {
         cx,
         cy,
-        radius,
-        title,
-        leftLabel,
-        rightLabel
-    } = config;
-    const group = document.getElementById(parent);
-    createSVG(group, "circle", {
-        cx, cy, r: radius,
+        r: radius,
         class: "dial"
-    });
-    createSVG(group, "circle", {
-        cx, cy, r: radius - 5,
-        fill: "none",
-        stroke: "#222824",
-        "stroke-width": 1
-    });
-    for (let i = 0; i <= 8; i++) {
-        const angle = -130 + i * 32.5;
-        const p1 = polar(cx, cy, radius - 4, angle);
-        const p2 = polar(cx, cy, radius - 11, angle);
-        createSVG(group, "line", {
-            x1: p1.x,
-            y1: p1.y,
-            x2: p2.x,
-            y2: p2.y,
-            class: "tick minor"
-        });
+    }));
+
+    const count = Math.round(max / step);
+
+    for (let i = 0; i <= count; i++) {
+        const value = i * step;
+        const angle = -135 + (value / max) * 270;
+
+        const major = Math.abs(value / labelStep -
+            Math.round(value / labelStep)) < 0.001;
+
+        const outer = polar(cx, cy, radius - 9, angle);
+        const inner = polar(
+            cx,
+            cy,
+            radius - (major ? 23 : 16),
+            angle
+        );
+
+        group.appendChild(svgElement("line", {
+            x1: inner.x,
+            y1: inner.y,
+            x2: outer.x,
+            y2: outer.y,
+            class: major ? "tick" : "minor"
+        }));
+
+        if (major) {
+            const p = polar(cx, cy, radius - 38, angle);
+
+            addText(
+                group,
+                Math.round(value),
+                p.x,
+                p.y,
+                small ? 10 : 17,
+                "dialnum"
+            );
+        }
     }
-    createSVG(group, "text", {
-        x: cx - radius + 12,
-        y: cy + 3,
-        class: "small-label"
-    }, leftLabel);
-    createSVG(group, "text", {
-        x: cx + radius - 12,
-        y: cy + 3,
-        class: "small-label"
-    }, rightLabel);
-    createSVG(group, "text", {
-        x: cx,
-        y: cy + radius - 9,
-        class: "small-label"
-    }, title);
-    createSVG(group, "line", {
-        id,
+
+    addText(
+        group,
+        unit,
+        cx,
+        cy + radius * 0.48,
+        small ? 9 : 13,
+        "unit"
+    );
+
+    const needle = svgElement("line", {
+        id: needleId,
         x1: cx,
-        y1: cy + 3,
+        y1: cy,
         x2: cx,
-        y2: cy - radius + 17,
+        y2: cy - (small ? radius * 0.65 : radius * 0.70),
         class: "needle"
     });
-    createSVG(group, "circle", {
-        cx, cy, r: 4,
+
+    group.appendChild(needle);
+
+    group.appendChild(svgElement("circle", {
+        cx,
+        cy,
+        r: small ? 5 : 9,
         class: "hub"
+    }));
+}
+
+function moveNeedle(id, value, max) {
+    const needle = document.getElementById(id);
+
+    if (!needle) return;
+
+    const group = needle.parentElement;
+
+    const circle = group.querySelector(".dial");
+
+    if (!circle) return;
+
+    const cx = Number(circle.getAttribute("cx"));
+    const cy = Number(circle.getAttribute("cy"));
+    const radius = Number(circle.getAttribute("r"));
+
+    const angle = -135 + (value / max) * 270;
+
+    const length = radius * 0.70;
+
+    const point = polar(cx, cy, length, angle);
+
+    needle.setAttribute("x2", point.x);
+    needle.setAttribute("y2", point.y);
+}
+
+function buildDashboard() {
+
+    createDial({
+        groupId: "speed",
+        cx: 300,
+        cy: 230,
+        radius: 145,
+        max: 200,
+        step: 10,
+        labelStep: 20,
+        unit: "km/h",
+        needleId: "speedNeedle"
+    });
+
+    createDial({
+        groupId: "tach",
+        cx: 650,
+        cy: 230,
+        radius: 145,
+        max: 7,
+        step: 0.2,
+        labelStep: 1,
+        unit: "x1000 RPM",
+        needleId: "tachNeedle"
+    });
+
+    createDial({
+        groupId: "leftSmall",
+        cx: 160,
+        cy: 460,
+        radius: 55,
+        max: 18,
+        step: 2,
+        labelStep: 6,
+        unit: "VOLT",
+        needleId: "voltNeedle",
+        small: true
+    });
+
+    createDial({
+        groupId: "rightSmall",
+        cx: 790,
+        cy: 460,
+        radius: 55,
+        max: 120,
+        step: 10,
+        labelStep: 20,
+        unit: "FUEL",
+        needleId: "fuelNeedle",
+        small: true
     });
 }
-/* LEFT SIDE */
-createSmallGauge({
-    parent: "leftSmall",
-    id: "voltNeedle",
-    cx: 83,
-    cy: 116,
-    radius: 42,
-    title: "VOLT",
-    leftLabel: "8",
-    rightLabel: "18"
-});
-createSmallGauge({
-    parent: "leftSmall",
-    id: "fuelNeedle",
-    cx: 83,
-    cy: 244,
-    radius: 42,
-    title: "FUEL",
-    leftLabel: "E",
-    rightLabel: "F"
-});
-/* RIGHT SIDE */
-createSmallGauge({
-    parent: "rightSmall",
-    id: "oilNeedle",
-    cx: 817,
-    cy: 116,
-    radius: 42,
-    title: "OIL",
-    leftLabel: "L",
-    rightLabel: "H"
-});
-createSmallGauge({
-    parent: "rightSmall",
-    id: "tempNeedle",
-    cx: 817,
-    cy: 244,
-    radius: 42,
-    title: "TEMP",
-    leftLabel: "C",
-    rightLabel: "H"
-});
-/* ==========================================
-   NEEDLE MOVEMENT
-========================================== */
-function moveNeedle(id, cx, cy, radius, value, max) {
-    const percentage = Math.max(0, Math.min(1, value / max));
-    const angle = -135 + percentage * 270;
-    const end = polar(cx, cy, radius - 35, angle);
-    const needle = document.getElementById(id);
-    if (!needle) return;
-    needle.setAttribute("x2", end.x);
-    needle.setAttribute("y2", end.y);
-}
-/* ==========================================
-   UPDATE ALL GAUGES
-========================================== */
+
 window.renderDashboardGauges = function(state) {
-    moveNeedle(
-        "speedNeedle",
-        290, 166, 132,
-        state.speed, 200
-    );
+
+    if (!state) return;
+
+    moveNeedle("speedNeedle", state.speed || 0, 200);
+
     moveNeedle(
         "tachNeedle",
-        610, 166, 132,
-        state.rpm, 7000
+        (state.rpm || 0) / 1000,
+        7
     );
-    moveNeedle(
-        "voltNeedle",
-        83, 116, 42,
-        state.on ? 13.8 : 0, 18
-    );
-    moveNeedle(
-        "fuelNeedle",
-        83, 244, 42,
-        state.fuel, 100
-    );
-    moveNeedle(
-        "oilNeedle",
-        817, 116, 42,
-        state.on ? 55 : 0, 100
-    );
-    moveNeedle(
-        "tempNeedle",
-        817, 244, 42,
-        state.temp, 100
-    );
+
+    moveNeedle("fuelNeedle", state.fuel || 0, 120);
+
+    moveNeedle("voltNeedle", 14, 18);
 };
-console.log("Land Cruiser GX 1998 dashboard loaded.");
+
+document.addEventListener("DOMContentLoaded", buildDashboard);
