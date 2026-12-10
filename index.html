@@ -4,82 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080909">
-
-    <title>Land Cruiser GX 1998</title>
-
+    <title>Toyota Land Cruiser GX 1998</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main id="app">
+<main id="app">
 
-        <header class="header">
-            <div>TOYOTA</div>
-            <div>LAND CRUISER GX</div>
-            <div>1998</div>
-        </header>
+    <header class="header">
+        <div>TOYOTA</div>
+        <div>LAND CRUISER GX</div>
+        <div>1998</div>
+    </header>
 
-        <section id="dashboard-container">
+    <section id="dashboard-container">
 
-            <svg id="dashboard"
-                 viewBox="0 0 1000 450"
-                 xmlns="http://www.w3.org/2000/svg">
+        <svg id="dashboard"
+             viewBox="0 0 1000 560"
+             xmlns="http://www.w3.org/2000/svg">
 
-                <!-- Dashboard will be generated here -->
+            <rect x="0" y="0" width="1000" height="560"
+                  rx="20" fill="#101112"/>
 
-            </svg>
+            <g id="speed"></g>
+            <g id="tach"></g>
 
-        </section>
+            <g id="leftSmall"></g>
+            <g id="rightSmall"></g>
 
-        <section id="controls">
+            <g id="warningLights">
 
-            <button id="ignition">
-                IGNITION OFF
-            </button>
+                <circle id="oil" cx="410" cy="470" r="10"
+                        class="lamp red"/>
+                <circle id="battery" cx="450" cy="470" r="10"
+                        class="lamp red"/>
+                <circle id="brake" cx="490" cy="470" r="10"
+                        class="lamp red"/>
+                <circle id="highbeam" cx="530" cy="470" r="10"
+                        class="lamp green"/>
 
-            <div class="control">
-                <label>Speed (KM/H)</label>
-                <input id="speedInput"
-                       type="range"
-                       min="0"
-                       max="180"
-                       value="0">
-            </div>
+            </g>
 
-            <div class="control">
-                <label>Engine RPM</label>
-                <input id="rpmInput"
-                       type="range"
-                       min="0"
-                       max="7000"
-                       value="0">
-            </div>
+        </svg>
 
-            <div class="control">
-                <label>Fuel</label>
-                <input id="fuelInput"
-                       type="range"
-                       min="0"
-                       max="100"
-                       value="75">
-            </div>
+    </section>
 
-            <div class="control">
-                <label>Temperature</label>
-                <input id="tempInput"
-                       type="range"
-                       min="0"
-                       max="100"
-                       value="55">
-            </div>
+    <section id="controls">
 
-        </section>
+        <button id="ignition">IGNITION OFF</button>
 
-    </main>
+        <div class="control">
+            <label>Speed (KM/H)</label>
+            <input id="speedInput" type="range"
+                   min="0" max="200" value="0">
+        </div>
 
-    <script src="dashboard.js"></script>
-    <script src="controls.js"></script>
+        <div class="control">
+            <label>Engine RPM</label>
+            <input id="rpmInput" type="range"
+                   min="0" max="7000" value="0">
+        </div>
+
+        <div class="control">
+            <label>Fuel</label>
+            <input id="fuelInput" type="range"
+                   min="0" max="100" value="75">
+        </div>
+
+        <div class="control">
+            <label>Temperature</label>
+            <input id="tempInput" type="range"
+                   min="0" max="100" value="55">
+        </div>
+
+    </section>
+
+</main>
+
+<script src="dashboard.js"></script>
+<script src="controls.js"></script>
 
 </body>
 </html>
